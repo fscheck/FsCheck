@@ -8,49 +8,6 @@ open FsCheck.FSharp
 open FsCheck.Experimental
 open System.Collections.Generic
 
-//type Built<'T> = 
-//    | Success of (unit->'T)
-//    | Failure of (unit->'T)
-//    | Reject of (unit->'T)
-
-//type BuilderOverload() =
-//    member _.Return (x:unit) = 
-//        printfn "Return unit"
-//        Success
-//    member _.Return (x:bool) = 
-//        printfn "Return bool"
-//        if x then Success else Failure
-//    member _.Combine(B l, B r) =
-//        if l
-//    member _.Bind((B m:Built), f) :Built =
-//        printfn "Bind"
-//        f m
-//    member _.Delay(f: unit -> 'a) =
-//        printfn "Delay"
-//        B f
-//    //member _.Run(B f:Built<unit->'a>) =
-//    //    f()
-
-//let b = new BuilderOverload()
-
-//let res = b {
-//    return ()
-//    return bool
-//}
-
-
-
-
-let l = Gen.listOf (Gen.constant 1)
-l 
-|> Gen.sampleWithSize 10 1000
-|> Seq.map Seq.length 
-|> Seq.groupBy id 
-|> Seq.map (fun (l,gr) -> (l, Seq.length gr))
-|> Seq.sortBy fst
-|> Seq.toArray
-
-
 type Pid = int
 type Name = string
 type ProcessRegistry() =
@@ -95,7 +52,7 @@ let procRegSpec =
             override op.Check (actual,model) =
                 let r = actual.Spawn()
                 pid.V(op) <- r
-                true.ToProperty()
+                Prop.ofTestable true
             override __.ToString() = sprintf "%O = spawn()" pid
         }
     let kill (pid:OperationResult<Pid>) = 
@@ -103,7 +60,7 @@ let procRegSpec =
             override __.Run m = { m with Killed = pid::m.Killed; Regs = m.Regs |> List.where (fun (_,p) -> pid <> p)}
             override op.Check (actual,model) =
                 actual.Kill(pid.V(op))
-                true.ToProperty()
+                Prop.ofTestable true
             override __.ToString() = sprintf "kill %O" pid
         }
 
@@ -140,7 +97,7 @@ let procRegSpec =
             override __.ToString() = sprintf "unreg %s" name
         }
     let name = Gen.elements ["a"; "b"; "c"; "d"]
-    //these are always used in next no matter what the state of teh model - they are here
+    //these are always used in next no matter what the state of the model - they are here
     //for efficiency purposes (i.e. avoid re-creating them each time we call Next.
     let spawnOrUnreg = [ Gen.fresh (fun () -> spawn (OperationResult())) (*; Gen.map unreg name*) ]
     { new Machine<ProcessRegistry, ProcRegModel>() with
