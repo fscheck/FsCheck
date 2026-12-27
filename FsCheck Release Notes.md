@@ -1,3 +1,7 @@
+## 3.6.1 - 27 December 2026
+
+* Correctly expose ToArbitrary extension method for C# consumers. (by z22115554) 
+
 ## 3.6.0 - 21 October 2026
 
 * Additionally target netstandard2.1 and net8.0.
