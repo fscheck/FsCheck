@@ -47,11 +47,11 @@ Check.Quick revIsOrig
 ```
 
 ```
-Falsifiable, after 3 tests (3 shrinks) (13785463894657916671,4060978645377472715). 
-Last step was invoked with size of 4 and seed of (17935391012078719539,8288770546931178913).
-Replay directly at failing step with (17935391012078719539,8288770546931178913,4).
+Falsifiable, after 3 tests (2 shrinks) (1306643038594474696,16537274605349383307). 
+Last step was invoked with size of 4 and seed of (9490993121475488863,15026560322189680949).
+Replay directly at failing step with (9490993121475488863,15026560322189680949,4).
 Original:
-[1; -1; -1; 0]
+[3; 0]
 Shrunk:
 [1; 0]
 with exception:
@@ -92,12 +92,13 @@ Check.Quick revRevIsOrigFloat
 ```
 
 ```
-Falsifiable, after 21 tests (14 shrinks) (12252046572080034463,16119684639256135457). 
-Last step was invoked with size of 22 and seed of (3635883417108652275,4479176879962782985).
-Replay directly at failing step with (3635883417108652275,4479176879962782985,22).
+Falsifiable, after 17 tests (16 shrinks) (8083412973855351200,10060165292283266443). 
+Last step was invoked with size of 18 and seed of (17947044239263103652,10702180393909909551).
+Replay directly at failing step with (17947044239263103652,10702180393909909551,18).
 Original:
-[-0.0; nan; infinity; -0.0; -0.0; 1.797693135e+308; 0.0; -0.0; 0.0; 0.0; -0.0;
- 0.1864757282; -11.80155241; -0.9359508828; -0.0]
+[-0.6394764903; 0.9951570104; nan; -0.8117870712; -0.9715598505; -0.2050383671;
+ -0.7574969464; 0.7983896788; 0.7111603771; -0.0; -0.1701432062; -0.4798981569;
+ -0.1308605087; -0.5726614306; 0.7328220711; 0.9652301795; -infinity]
 Shrunk:
 [nan]
 with exception:

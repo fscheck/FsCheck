@@ -380,7 +380,7 @@ values between a minimum and maximum value, both inclusive:</p>
 but any value would do; it wouldn't change the result.</p>
 <p>While <code>Gen.choose (0, 9)</code> generates a single integer value, <code>Gen.sample 0 10</code>
 generates 10 sample values:</p>
-<table class="pre"><tr><td><pre><code>[|3; 8; 4; 7; 3; 9; 4; 5; 0; 7|]</code></pre></td></tr></table>
+<table class="pre"><tr><td><pre><code>[|8; 7; 7; 2; 8; 1; 5; 4; 1; 0|]</code></pre></td></tr></table>
 <p>If you supply values in the 'wrong order', <code>Gen.choose</code> will follow
 <a href="https://en.wikipedia.org/wiki/Robustness_principle">Postel's law</a> and 'know
 what you meant':</p>
@@ -389,7 +389,7 @@ what you meant':</p>
 <p>In this example, the first value is greater than the second value, but
 <code>Gen.choose</code> will happily interpret this as a range, and produce values between
 42 and 99, both included:</p>
-<table class="pre"><tr><td><pre><code>[|75; 80; 48; 98; 56; 43; 85; 52; 56; 61|]</code></pre></td></tr></table>
+<table class="pre"><tr><td><pre><code>[|84; 44; 45; 66; 99; 51; 70; 73; 75; 98|]</code></pre></td></tr></table>
 <p>Since both values are included, if you set both to the same value, you'll
 effectively constrain the generator to that single value, and it'll behave like
 <code>Gen.constant</code>.</p>
@@ -407,7 +407,7 @@ the result.</p>
 </code></pre>
 <p>The result of this expression is a list of ten sample values. Each value is
 a single integer drawn from the collection of numbers:</p>
-<table class="pre"><tr><td><pre><code>[|1337; 1337; -100; 1337; 7; 1337; 42; 1453; -100; 7|]</code></pre></td></tr></table>
+<table class="pre"><tr><td><pre><code>[|-273; 7; -100; -273; -100; 1337; 7; -100; 7; -273|]</code></pre></td></tr></table>
 <p>All elements are equally likely to be drawn from the collection; we say that
 the random function has a uniform distribution. One easy way to affect the
 distribution is to put more than one identical element into the collection:</p>
@@ -415,7 +415,7 @@ distribution is to put more than one identical element into the collection:</p>
 </code></pre>
 <p>In the above example, the value <code>"foo"</code> appears twice, so is twice as likely
 to be drawn from the collection:</p>
-<table class="pre"><tr><td><pre><code>[|"foo"; "foo"; "foo"; "bar"; "bar"; "foo"; "foo"; "foo"; "foo"; "foo"|]</code></pre></td></tr></table>
+<table class="pre"><tr><td><pre><code>[|"foo"; "foo"; "foo"; "foo"; "bar"; "foo"; "foo"; "bar"; "foo"; "foo"|]</code></pre></td></tr></table>
 <p>The above examples all use <code>list</code> values as input, but you can use any <code>seq</code>
 expression, including <code>list</code> and <code>array</code> values, as long as the sequence is
 finite.</p>
@@ -433,13 +433,13 @@ argument, it's <code>3</code> in this example, which means only values from the 
 </code></pre>
 <p>The result of this expression is a list of ten sample values. Each value is
 a single character drawn from the segment <code>['a'; 'b'; 'c']</code>:</p>
-<table class="pre"><tr><td><pre><code>[|'b'; 'a'; 'c'; 'c'; 'c'; 'c'; 'c'; 'a'; 'c'; 'b'|]</code></pre></td></tr></table>
+<table class="pre"><tr><td><pre><code>[|'b'; 'a'; 'a'; 'b'; 'b'; 'a'; 'b'; 'a'; 'b'; 'a'|]</code></pre></td></tr></table>
 <p>Let's run <code>Gen.growingElements</code> again, with the same input but with size <code>7</code>:</p>
 <pre class="fssnip highlighted"><code lang="fsharp"><span data-fsdocs-tip="fs8" data-fsdocs-tip-unique="132" class="m">Gen</span><span class="pn">.</span><span data-fsdocs-tip="fs42" data-fsdocs-tip-unique="133" class="id">growingElements</span> <span class="pn">[</span><span class="s">&#39;a&#39;</span><span class="pn">;</span> <span class="s">&#39;b&#39;</span><span class="pn">;</span> <span class="s">&#39;c&#39;</span><span class="pn">;</span> <span class="s">&#39;d&#39;</span><span class="pn">;</span> <span class="s">&#39;e&#39;</span><span class="pn">;</span> <span class="s">&#39;f&#39;</span><span class="pn">;</span> <span class="s">&#39;g&#39;</span><span class="pn">;</span> <span class="s">&#39;h&#39;</span><span class="pn">;</span> <span class="s">&#39;i&#39;</span><span class="pn">;</span> <span class="s">&#39;j&#39;</span><span class="pn">]</span> <span class="o">|&gt;</span> <span data-fsdocs-tip="fs8" data-fsdocs-tip-unique="134" class="m">Gen</span><span class="pn">.</span><span data-fsdocs-tip="fs40" data-fsdocs-tip-unique="135" class="id">sampleWithSize</span> <span class="n">7</span> <span class="n">10</span>
 </code></pre>
 <p>The result of this expression is a list of ten sample values. Each value is
 now a single character drawn from the segment <code>['a'; 'b'; 'c'; 'd'; 'e'; 'f'; 'g']</code>:</p>
-<table class="pre"><tr><td><pre><code>[|'e'; 'e'; 'g'; 'd'; 'b'; 'g'; 'f'; 'c'; 'g'; 'c'|]</code></pre></td></tr></table>
+<table class="pre"><tr><td><pre><code>[|'f'; 'd'; 'b'; 'a'; 'g'; 'a'; 'f'; 'b'; 'f'; 'e'|]</code></pre></td></tr></table>
 <p>The above examples all use <code>list</code> values as input, but you can use any <code>seq</code>
 expression, including <code>list</code> and <code>array</code> values, as long as the sequence is
 finite.</p>
@@ -453,7 +453,7 @@ produce a <code>Gen&lt;byte&gt;</code> from a <code>Gen&lt;int&gt;</code> is to 
 </code></pre>
 <p>This example uses the <code>byte</code> <em>function</em> to cast any <code>int</code> created by
 <code>Gen.choose (0, 127)</code> to a <code>byte</code> value:</p>
-<table class="pre"><tr><td><pre><code>[|2uy; 43uy; 16uy; 12uy; 82uy; 76uy; 13uy; 102uy; 99uy; 59uy|]</code></pre></td></tr></table>
+<table class="pre"><tr><td><pre><code>[|92uy; 118uy; 86uy; 5uy; 2uy; 11uy; 52uy; 104uy; 27uy; 125uy|]</code></pre></td></tr></table>
 <p>This is only a basic example of the concept of <code>Gen.map</code>. In this particular
 example, you could also have used <code>Gen.elements [0uy..127uy]</code> to achieve the
 same result without using <code>Gen.map</code>, so let's consider a second
@@ -467,10 +467,10 @@ combine <code>Gen.map</code> with an anonymous function to get the desired date:
 </code></pre>
 <p>In this example, the generated <code>DateTime</code> value is immediately formatted as
 a <code>string</code>, so that the output is more readable:</p>
-<table class="pre"><tr><td><pre><code>[|"2019-11-03 00:00:00Z"; "2019-11-26 00:00:00Z"; "2019-11-03 00:00:00Z";
-  "2019-11-16 00:00:00Z"; "2019-11-25 00:00:00Z"; "2019-11-24 00:00:00Z";
-  "2019-11-20 00:00:00Z"; "2019-11-10 00:00:00Z"; "2019-11-26 00:00:00Z";
-  "2019-11-29 00:00:00Z"|]</code></pre></td></tr></table>
+<table class="pre"><tr><td><pre><code>[|"2019-11-20 00:00:00Z"; "2019-11-03 00:00:00Z"; "2019-11-20 00:00:00Z";
+  "2019-11-06 00:00:00Z"; "2019-11-20 00:00:00Z"; "2019-11-09 00:00:00Z";
+  "2019-11-18 00:00:00Z"; "2019-11-15 00:00:00Z"; "2019-11-23 00:00:00Z";
+  "2019-11-19 00:00:00Z"|]</code></pre></td></tr></table>
 <p>This causes the resulting generator to have the type <code>Gen&lt;string&gt;</code>, but if
 you omit calling <code>ToString "u"</code>, its type would have been <code>Gen&lt;DateTime&gt;</code>.</p>
 <h4><a name="Lists" class="anchor" href="#Lists">Lists</a></h4>
@@ -484,7 +484,7 @@ you can use <code>Gen.constant</code> to generate lists that all contain the sam
 <p>This combination uses <code>Gen.constant 42</code> as an individual generator, and then
 generates lists containing the number 42. While the value(s) in the list is
 always 42, the length of the generated lists varies.</p>
-<table class="pre"><tr><td><pre><code>[|[]; [42]; []; []; [42]; []; []; []; [42]; []|]</code></pre></td></tr></table>
+<table class="pre"><tr><td><pre><code>[|[]; [42]; []; []; []; [42]; []; [42]; [42]; []|]</code></pre></td></tr></table>
 <p>The length of the generated list is determined by the <code>size</code> argument. In
 this example, the <code>size</code> argument is <code>1</code>, so the generated lists are short.
 Note that while there's a correlation beteen <code>size</code> and the length of the
@@ -495,10 +495,10 @@ lists, you can't rely on a deterministic length. For that, there's
 <p>This example uses <code>Gen.choose (24, 42)</code> in order to generate individual
 integer values between 24 and 42. It then pipes this generator into
 <code>Gen.listOfLength 5</code> in order to generate lists with exactly five elements:</p>
-<table class="pre"><tr><td><pre><code>[|[38; 30; 33; 42; 31]; [35; 39; 26; 24; 26]; [36; 30; 24; 35; 36];
-  [33; 41; 34; 29; 39]; [30; 37; 30; 42; 24]; [31; 38; 29; 34; 38];
-  [37; 41; 33; 30; 33]; [29; 30; 32; 29; 24]; [26; 36; 27; 34; 28];
-  [41; 32; 26; 29; 36]|]</code></pre></td></tr></table>
+<table class="pre"><tr><td><pre><code>[|[35; 35; 39; 40; 28]; [38; 37; 38; 28; 36]; [33; 25; 32; 35; 28];
+  [36; 25; 39; 40; 37]; [42; 24; 40; 34; 37]; [25; 38; 31; 35; 42];
+  [41; 31; 41; 25; 33]; [24; 27; 24; 27; 35]; [41; 26; 34; 33; 33];
+  [38; 35; 35; 29; 38]|]</code></pre></td></tr></table>
 <p>Notice that all sample lists have exactly five elements.</p>
 <p>You can also use <code>Gen.nonEmptyListOf</code> to create lists that are guaranteed to
 have at least one element. Like the other list generators, it uses a
@@ -508,10 +508,10 @@ single-value generator to generate its elements:</p>
 <p>Like <code>Gen.listOf</code>, <code>Gen.nonEmptyListOf</code> uses <code>size</code> to control the length
 of the generated lists. They may still be small, but the larger the <code>size</code>
 argument, the larger the lists may become.</p>
-<table class="pre"><tr><td><pre><code>[|["foo"; "foo"; "bar"; "bar"; "baz"; "bar"];
-  ["baz"; "bar"; "bar"; "bar"; "baz"; "bar"];
-  ["foo"; "foo"; "foo"; "bar"; "bar"; "bar"; "bar"; "baz"; "bar"; "baz"; "baz";
-   "baz"; "bar"]; ["baz"; "baz"; "bar"]|]</code></pre></td></tr></table>
+<table class="pre"><tr><td><pre><code>[|["bar"; "baz"; "bar"; "bar"; "baz"];
+  ["baz"; "foo"; "bar"; "foo"; "bar"; "baz"; "bar"; "baz"; "foo"; "baz"; "baz";
+   "bar"; "baz"; "baz"; "foo"]; ["bar"; "foo"; "baz"; "bar"; "baz"];
+  ["foo"; "bar"; "bar"; "baz"; "bar"]|]</code></pre></td></tr></table>
 <p>In this example, each element is drawn from the small set "foo", "bar", and
 "baz". The lists are guaranteed to have at least a single element, but may be
 longer.</p>
@@ -527,9 +527,9 @@ random permutation of a given finite sequence.</p>
 example, but any value would do; it wouldn't change the result.</p>
 <p>The result of this expression is a list of lists, where each list contains
 the original input list, but shuffled:</p>
-<table class="pre"><tr><td><pre><code>[|[|"baz"; "foo"; "bar"; "qux"|]; [|"foo"; "baz"; "bar"; "qux"|];
-  [|"baz"; "foo"; "qux"; "bar"|]; [|"qux"; "foo"; "bar"; "baz"|];
-  [|"qux"; "baz"; "foo"; "bar"|]; [|"qux"; "baz"; "foo"; "bar"|]|]</code></pre></td></tr></table>
+<table class="pre"><tr><td><pre><code>[|[|"bar"; "qux"; "baz"; "foo"|]; [|"foo"; "baz"; "qux"; "bar"|];
+  [|"foo"; "qux"; "baz"; "bar"|]; [|"qux"; "baz"; "bar"; "foo"|];
+  [|"foo"; "bar"; "qux"; "baz"|]; [|"qux"; "bar"; "foo"; "baz"|]|]</code></pre></td></tr></table>
 <p>The above example uses a <code>list</code> value as input, but you can use any <code>seq</code>
 expression, including <code>list</code> and <code>array</code> values, as long as the sequence is
 finite.</p>
@@ -550,8 +550,8 @@ can use integers:</p>
 <p><code>Gen.two</code> uses a single-value generator to create a generator of two-element
 tuples. This example generates 10 sample points, where each coordinate is
 between -100 and 100:</p>
-<table class="pre"><tr><td><pre><code>[|(52, -95); (-30, -91); (-21, 51); (48, -21); (19, -10); (-64, 86); (57, 7);
-  (-53, 85); (-93, -68); (2, 10)|]</code></pre></td></tr></table>
+<table class="pre"><tr><td><pre><code>[|(25, -26); (-71, -100); (61, 75); (-78, -78); (-11, 66); (-30, -94);
+  (-67, -17); (-49, -30); (90, -81); (-77, 80)|]</code></pre></td></tr></table>
 <p>If you want to model a coordinate system in three-dimensional space, you may
 decide to use floating points instead:</p>
 <pre class="fssnip highlighted"><code lang="fsharp"><span data-fsdocs-tip="fs8" data-fsdocs-tip-unique="180" class="m">Gen</span><span class="pn">.</span><span data-fsdocs-tip="fs41" data-fsdocs-tip-unique="181" class="id">elements</span> <span class="pn">[</span><span class="o">-</span><span class="n">10.0</span><span class="o">..</span><span class="n">0.01</span><span class="o">..</span><span class="n">10.0</span><span class="pn">]</span> <span class="o">|&gt;</span> <span data-fsdocs-tip="fs8" data-fsdocs-tip-unique="182" class="m">Gen</span><span class="pn">.</span><span data-fsdocs-tip="fs50" data-fsdocs-tip-unique="183" class="id">three</span> <span class="o">|&gt;</span> <span data-fsdocs-tip="fs8" data-fsdocs-tip-unique="184" class="m">Gen</span><span class="pn">.</span><span data-fsdocs-tip="fs40" data-fsdocs-tip-unique="185" class="id">sampleWithSize</span> <span class="n">0</span> <span class="n">10</span>
@@ -560,9 +560,9 @@ decide to use floating points instead:</p>
 from between -10 and 10, with two decimals; that defines a <code>Gen&lt;float&gt;</code>.
 Second, <code>Gen.three</code> takes that <code>Gen&lt;float&gt;</code> and turns it into a
 <code>Gen&lt;float * float * float&gt;</code>:</p>
-<table class="pre"><tr><td><pre><code>[|(4.87, -3.69, -2.38); (-5.62, 1.98, -1.87); (-8.39, 1.85, 4.11);
-  (3.63, -0.93, -3.41); (2.82, 7.98, -0.15); (-2.22, -0.31, 8.93);
-  (1.95, 0.16, -3.18); (2.54, -2.01, 7.0); (5.7, 8.6, 3.19); (0.06, -8.5, -8.54)|]</code></pre></td></tr></table>
+<table class="pre"><tr><td><pre><code>[|(-9.38, -8.32, 6.35); (-8.26, -7.1, 2.94); (-1.52, -8.16, -3.09);
+  (6.53, 7.61, -0.9); (-9.7, 4.85, 9.4); (3.25, 7.13, 8.29); (4.24, 1.23, 1.7);
+  (6.05, 2.88, -9.96); (2.54, 7.55, -2.29); (4.55, -3.15, 4.32)|]</code></pre></td></tr></table>
 <p>Finally, <code>Gen.four</code> transforms a single-value generator into a generator of
 four-element tuples. As all the other <em>combinators</em> in the <code>Gen</code> module, you
 can combine it with other functions to define more specific values. Imagine,
@@ -584,8 +584,8 @@ Third, you can pipe that generator into <code>Gen.map</code>, using the construc
 overload of <code>Version</code> that takes four integers; in F# 4, constructors can be
 treated as functions, and a constructor with four arguments can be treated as a
 function that takes a four-element tuple.</p>
-<table class="pre"><tr><td><pre><code>[|"5.3.7.1"; "6.8.6.7"; "8.0.1.8"; "9.6.5.9"; "9.6.2.8"; "8.8.2.3"; "5.5.5.3";
-  "3.4.1.4"; "8.9.5.4"; "7.9.3.1"|]</code></pre></td></tr></table>
+<table class="pre"><tr><td><pre><code>[|"0.7.9.3"; "0.6.1.6"; "0.1.7.5"; "7.8.1.6"; "0.2.5.1"; "8.5.4.2"; "5.6.5.1";
+  "7.9.1.6"; "1.5.4.4"; "4.1.0.0"|]</code></pre></td></tr></table>
 <p>This example composes the <code>Version</code> constructor with the <code>string</code> function,
 in order to produce a more readable output. The resulting generator has the
 type <code>Gen&lt;string&gt;</code>, but if you remove the <code>string</code> composition, the type would
@@ -608,8 +608,8 @@ remove all pairs where the elements are equal. Subsequently, you can use
 </code></pre>
 <p>This expression generates 10 sample lists, each containing two different
 numbers:</p>
-<table class="pre"><tr><td><pre><code>[|[81; 96]; [1; 88]; [46; 29]; [70; 55]; [67; 72]; [89; 2]; [51; 100]; [10; 5];
-  [17; 75]; [98; 34]|]</code></pre></td></tr></table>
+<table class="pre"><tr><td><pre><code>[|[82; 9]; [45; 37]; [24; 74]; [25; 33]; [87; 65]; [3; 59]; [20; 45]; [64; 77];
+  [20; 3]; [13; 94]|]</code></pre></td></tr></table>
 <p>When using <code>Gen.filter</code>, be sure to provide a predicate with a high chance
 of returning <code>true</code>. If the predicate discards 'too many' candidates, it may
 cause tests to run slower, or to not terminate at all. If your filter is

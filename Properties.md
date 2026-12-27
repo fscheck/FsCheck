@@ -38,7 +38,7 @@ Check.Quick insertKeepsOrder
 Prop.ForAll<int, int[]>((x, xs) => xs.Insert(x).IsOrdered().When(xs.IsOrdered()))
     .QuickCheck();
 ```
-Arguments exhausted after 18 tests.
+Arguments exhausted after 23 tests.
 ```
 
 Such a property holds if the property after `==>` holds whenever the condition does.
@@ -66,17 +66,7 @@ Check.Quick tooEager
 ```
 
 ```
-Falsifiable, after 33 tests (0 shrinks) (17787731155581572454,7198351959674246555). 
-Last step was invoked with size of 34 and seed of (4085030360274601441,4426581254760786343).
-Replay directly at failing step with (4085030360274601441,4426581254760786343,34).
-Original:
-0
-with exception:
-System.DivideByZeroException: Attempted to divide by zero.
-   at FSI_0019.tooEager(Int32 a)
-   at System.Lazy`1.ViaFactory(LazyThreadSafetyMode mode)
-   at System.Lazy`1.CreateValue()
-   at FsCheck.Testable.Prop.safeForce[a](Lazy`1 body) in /_//src/FsCheck/Testable.fs:line 166
+Ok, passed 100 tests.
 ```
 
 Non-strict evaluation is needed here to make sure the property is checked correctly:
@@ -176,7 +166,7 @@ Test cases for which the condition is true are classified as trivial, and the pr
 trivial test cases in the total is reported:
 
 ```
-Arguments exhausted after 15 tests (60% trivial).
+Arguments exhausted after 24 tests (16% trivial).
 ```
 
 ### Classifying Test Cases
@@ -203,10 +193,10 @@ Test cases satisfying the condition are assigned the classification given, and t
 classifications is reported after testing:
 
 ```
-Arguments exhausted after 18 tests.
-38% at-head.
-33% at-tail, at-head.
-27% at-tail.
+Arguments exhausted after 23 tests.
+52% at-tail.
+26% at-tail, at-head.
+21% at-head.
 ```
 
 Note that a test case may fall into more than one classification.
@@ -233,12 +223,14 @@ The argument of collect is evaluated in each test case, and the distribution of
 values is reported. The type of this argument is printed using `sprintf "%A"`:
 
 ```
-Arguments exhausted after 22 tests.
-36% 2.
-31% 1.
-22% 0.
-4% 4.
-4% 3.
+Arguments exhausted after 19 tests.
+31% 2.
+21% 1.
+15% 3.
+15% 0.
+5% 6.
+5% 4.
+5% 22.
 ```
 
 ### Combining Observations
@@ -264,12 +256,15 @@ Prop.ForAll<int, int[]>((x, xs) =>
         .Collect("length " + xs.Count().ToString()))
     .QuickCheck();
 ```
-Arguments exhausted after 14 tests.
-42% 0, at-tail, at-head.
-21% 1, at-tail.
-21% 1, at-head.
-7% 4.
-7% 2, at-tail.
+Arguments exhausted after 16 tests.
+31% 1, at-head.
+25% 0, at-tail, at-head.
+12% 2, at-head.
+6% 5, at-tail.
+6% 3, at-tail.
+6% 3, at-head.
+6% 2, at-tail.
+6% 1, at-tail.
 ```
 
 ## And, Or and Labels
@@ -302,12 +297,12 @@ Prop.ForAll<int, int>((m, n) => {
        .And(result < m + n).Label("result not sum");
 }).QuickCheck();
 ```
-Falsifiable, after 1 test (2 shrinks) (9646840292865275651,17898652977101466167). 
-Last step was invoked with size of 2 and seed of (4920411409603297338,603253167685025285):
+Falsifiable, after 1 test (4 shrinks) (6808855536848594185,10737503987165546247). 
+Last step was invoked with size of 2 and seed of (17289280370613010005,5509273275730999335):
 Label of failing property: result not sum
 Original:
-1
-2
+-2
+-1
 Shrunk:
 0
 0
@@ -338,8 +333,8 @@ Prop.ForAll<int, int>((n, m) => {
       .Label(string.Format("evidence = {0}", res));
 }).QuickCheck();
 ```
-Falsifiable, after 1 test (0 shrinks) (17535410725076243641,7858615317041592081). 
-Last step was invoked with size of 2 and seed of (96525035778155449,9278704186832365995):
+Falsifiable, after 1 test (0 shrinks) (6533229048719981460,13947089855653408963). 
+Last step was invoked with size of 2 and seed of (5458092209655990936,17897437803640543961):
 Labels of failing property (one or more is failing):
 evidence = 0
 lt1

@@ -204,18 +204,22 @@ Check.Quick (StateMachine.toProperty spec)
 ```
 
 ```
-Falsifiable, after 2 tests (1 shrink) (9461079782378382912,17206931349286825237). 
-Last step was invoked with size of 3 and seed of (14812470506804053975,12378439887136101087).
-Replay directly at failing step with (14812470506804053975,12378439887136101087,3).
+Falsifiable, after 5 tests (3 shrinks) (14481239183977938649,760077250470196353). 
+Last step was invoked with size of 6 and seed of (8870417447716874831,17860217110182050119).
+Replay directly at failing step with (8870417447716874831,17860217110182050119,6).
 Label of failing property: Inc: model = 5, actual = 6
 Original:
-(3, Setup Counter)
+(2, Setup Counter)
+inc -> 3
+dec -> 2
+inc -> 3
 inc -> 4
 inc -> 5
 dec -> 4
 
 Shrunk:
-(3, Setup Counter)
+(2, Setup Counter)
+inc -> 3
 inc -> 4
 inc -> 5
 

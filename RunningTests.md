@@ -79,13 +79,13 @@ FsCheck now also prints the name of each test:
 ```
 --- Checking ListProperties ---
 ListProperties.reverse of reverse is original-Ok, passed 100 tests.
-ListProperties.reverse is original-Falsifiable, after 2 tests (3 shrinks) (8830722211692094464,721919782649372211). 
-Last step was invoked with size of 3 and seed of (13784744921609648797,6958220657728565847).
-Replay directly at failing step with (13784744921609648797,6958220657728565847,3).
+ListProperties.reverse is original-Falsifiable, after 2 tests (2 shrinks) (5061573359749153160,3833179288602460245). 
+Last step was invoked with size of 3 and seed of (2207900883444173808,16811271577536223909).
+Replay directly at failing step with (2207900883444173808,16811271577536223909,3).
 Original:
-[-2; -1]
+[1; -1; 0]
 Shrunk:
-[0; 1]
+[1; 0]
 with exception:
 System.Exception: Expected true, got false.
 ```

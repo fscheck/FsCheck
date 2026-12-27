@@ -254,12 +254,12 @@ the output on success:</p>
 <p>FsCheck now also prints the name of each test:</p>
 <table class="pre"><tr><td><pre><code>--- Checking ListProperties ---
 ListProperties.reverse of reverse is original-Ok, passed 100 tests.
-ListProperties.reverse is original-Falsifiable, after 1 test (2 shrinks) (3621100779251874866,15471219836723607227). 
-Last step was invoked with size of 2 and seed of (7202775620075558492,4511068200415748093):
+ListProperties.reverse is original-Falsifiable, after 1 test (2 shrinks) (16146209738215544719,3164147295373270027). 
+Last step was invoked with size of 2 and seed of (3683359813140235915,16895227103473523027):
 Original:
-[1; -1]
+[-2; 0]
 Shrunk:
-[0; 1]
+[1; 0]
 with exception:
 System.Exception: Expected true, got false.</code></pre></td></tr></table>
 <p>Since all top level functions of a module are also compiled as static members of a class with the name of the module,

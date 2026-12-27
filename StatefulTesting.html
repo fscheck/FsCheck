@@ -377,26 +377,19 @@ so when we run this specification we can check that FsCheck does the right thing
 <p>A specification can be checked as follows:</p>
 <pre class="fssnip highlighted"><code lang="fsharp"><span data-fsdocs-tip="fs42" data-fsdocs-tip-unique="105" class="rt">Check</span><span class="pn">.</span><span data-fsdocs-tip="fs43" data-fsdocs-tip-unique="106" class="id">Quick</span> <span class="pn">(</span><span data-fsdocs-tip="fs44" data-fsdocs-tip-unique="107" class="m">StateMachine</span><span class="pn">.</span><span data-fsdocs-tip="fs45" data-fsdocs-tip-unique="108" class="id">toProperty</span> <span data-fsdocs-tip="fs13" data-fsdocs-tip-unique="109" class="id">spec</span><span class="pn">)</span>
 </code></pre>
-<table class="pre"><tr><td><pre><code>Falsifiable, after 7 tests (2 shrinks) (17706996516827110184,3191068403699912417). 
-Last step was invoked with size of 8 and seed of (15501031102923974408,3043848505082987211).
-Replay directly at failing step with (15501031102923974408,3043848505082987211,8).
+<table class="pre"><tr><td><pre><code>Falsifiable, after 3 tests (2 shrinks) (10087448259587693234,7462128861360770081). 
+Last step was invoked with size of 4 and seed of (1388662400986594389,6998086681837054479).
+Replay directly at failing step with (1388662400986594389,6998086681837054479,4).
 Label of failing property: Inc: model = 5, actual = 6
 Original:
-(0, Setup Counter)
-inc -&gt; 1
-dec -&gt; 0
-inc -&gt; 1
-inc -&gt; 2
-inc -&gt; 3
+(3, Setup Counter)
 inc -&gt; 4
 inc -&gt; 5
 inc -&gt; 6
+dec -&gt; 5
 
 Shrunk:
-(0, Setup Counter)
-inc -&gt; 1
-inc -&gt; 2
-inc -&gt; 3
+(3, Setup Counter)
 inc -&gt; 4
 inc -&gt; 5
 

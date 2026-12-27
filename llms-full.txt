@@ -65,7 +65,6 @@ License file in the GitHub repository.
 Learning resources
 Articles
 
-"FsCheck 3: Property-based testing in C#" - introduction to FsCheck 3 link
 A six-part series on understanding property-based testing through implementing a simplified PBT library: 1, 2, 3, 4, 5, 6.
 "QuickCheck: A Lightweight Tool for Random Testing of Haskell Programs" by Koen Claessen and John Hughes pdf
 "An introduction to property-based testing" by Scott Wlaschin link
@@ -111,7 +110,7 @@ Check.Quick insertKeepsOrder
 
 Prop.ForAll<int, int[]>((x, xs) => xs.Insert(x).IsOrdered().When(xs.IsOrdered()))
     .QuickCheck();
-Arguments exhausted after 17 tests.
+Arguments exhausted after 25 tests.
 Such a property holds if the property after ==> holds whenever the condition does.
 Testing discards test cases which do not satisfy the condition. Test case generation
 continues until 100 cases which do satisfy the condition have been found, or until
@@ -129,7 +128,17 @@ example, this may limit the expressiveness of properties - consider:
 let tooEager a = a <> 0 ==> (1/a = 1/a)
 Check.Quick tooEager
 
-Ok, passed 100 tests.
+Falsifiable, after 7 tests (0 shrinks) (13825518537524691079,16267060475935743219). 
+Last step was invoked with size of 8 and seed of (15862416176734223217,10488231544772157837).
+Replay directly at failing step with (15862416176734223217,10488231544772157837,8).
+Original:
+0
+with exception:
+System.DivideByZeroException: Attempted to divide by zero.
+   at FSI_0019.tooEager(Int32 a)
+   at System.Lazy`1.ViaFactory(LazyThreadSafetyMode mode)
+   at System.Lazy`1.CreateValue()
+   at FsCheck.Testable.Prop.safeForce[a](Lazy`1 body) in /_//src/FsCheck/Testable.fs:line 166
 Non-strict evaluation is needed here to make sure the property is checked correctly:
 let moreLazy a = a <> 0 ==> (lazy (1/a = 1/a))
 Check.Quick moreLazy
@@ -192,7 +201,7 @@ Prop.ForAll<int, int[]>((x, xs) =>
     .QuickCheck();
 Test cases for which the condition is true are classified as trivial, and the proportion of
 trivial test cases in the total is reported:
-Arguments exhausted after 13 tests (23% trivial).
+Arguments exhausted after 21 tests (33% trivial).
 Classifying Test Cases
 A property may take the form classify <condition> <string> <property>
 For example:
@@ -210,10 +219,10 @@ Prop.ForAll<int, int[]>((x, xs) =>
     .QuickCheck();
 Test cases satisfying the condition are assigned the classification given, and the distribution of
 classifications is reported after testing:
-Arguments exhausted after 17 tests.
-41% at-tail.
-29% at-head.
-23% at-tail, at-head.
+Arguments exhausted after 18 tests.
+50% at-tail, at-head.
+27% at-head.
+11% at-tail.
 Note that a test case may fall into more than one classification.
 Collecting Data Values
 A property may take the form collect <expression> <property>
@@ -230,10 +239,12 @@ Prop.ForAll<int, int[]>((x, xs) =>
     .QuickCheck();
 The argument of collect is evaluated in each test case, and the distribution of
 values is reported. The type of this argument is printed using sprintf "%A":
-Arguments exhausted after 18 tests.
-44% 1.
-27% 2.
-27% 0.
+Arguments exhausted after 20 tests.
+40% 1.
+30% 0.
+20% 2.
+5% 7.
+5% 5.
 Combining Observations
 The observations described here may be combined in any way. All the observations
 of each test case are combined, and the distribution of these combinations is
@@ -252,13 +263,12 @@ Prop.ForAll<int, int[]>((x, xs) =>
         .Classify(xs.Concat(new int[] { x }).IsOrdered(), "at-tail")
         .Collect("length " + xs.Count().ToString()))
     .QuickCheck();
-Arguments exhausted after 12 tests.
-50% 0, at-tail, at-head.
-16% 1, at-head.
-8% 4, at-tail.
-8% 2, at-head.
-8% 1, at-tail, at-head.
-8% 1, at-tail.
+Arguments exhausted after 16 tests.
+37% 0, at-tail, at-head.
+18% 2, at-tail.
+18% 1, at-tail.
+18% 1, at-head.
+6% 3, at-tail.
 And, Or and Labels
 Properties may take the form
 
@@ -283,13 +293,10 @@ Prop.ForAll<int, int>((m, n) => {
        .And(result >= n).Label("result > #2")
        .And(result < m + n).Label("result not sum");
 }).QuickCheck();
-Falsifiable, after 1 test (3 shrinks) (16112310852730796372,9277243122003327503). 
-Last step was invoked with size of 2 and seed of (2873436021610948579,11707097760983469733):
+Falsifiable, after 1 test (0 shrinks) (16639925848648540982,17657939864482332353). 
+Last step was invoked with size of 2 and seed of (12608837302239544045,11370631115692110685):
 Label of failing property: result not sum
 Original:
--1
-2
-Shrunk:
 0
 0
 with exception:
@@ -313,8 +320,8 @@ Prop.ForAll<int, int>((n, m) => {
       .And((res > n).Label("lt2"))
       .Label(string.Format("evidence = {0}", res));
 }).QuickCheck();
-Falsifiable, after 1 test (0 shrinks) (8946670000005809398,12281210755365013215). 
-Last step was invoked with size of 2 and seed of (5950114523851521599,11957359414702762399):
+Falsifiable, after 1 test (0 shrinks) (18023235505793738991,3932568400681639387). 
+Last step was invoked with size of 2 and seed of (530221707015064621,4446172098031429745):
 Labels of failing property (one or more is failing):
 evidence = 0
 lt1
@@ -354,11 +361,11 @@ When a property fails, FsCheck displays a counter-example. For example, if we de
 let revIsOrig (xs:list<int>) = List.rev xs = xs
 Check.Quick revIsOrig
 
-Falsifiable, after 3 tests (2 shrinks) (3469625241648231580,10457760963846162097). 
-Last step was invoked with size of 4 and seed of (18049846384052835765,8010492880672050043).
-Replay directly at failing step with (18049846384052835765,8010492880672050043,4).
+Falsifiable, after 5 tests (4 shrinks) (12797668662941861236,17570364990893818123). 
+Last step was invoked with size of 6 and seed of (16911964926348539931,3367473716273211257).
+Replay directly at failing step with (16911964926348539931,3367473716273211257,6).
 Original:
-[0; 0; 0; 1]
+[-1; -1; 0; -1; 0; 1]
 Shrunk:
 [0; 1]
 with exception:
@@ -386,11 +393,11 @@ To see this error, ask FsCheck to generate lists of floats:
 let revRevIsOrigFloat (xs:list<float>) = List.rev(List.rev xs) = xs
 Check.Quick revRevIsOrigFloat
 
-Falsifiable, after 8 tests (5 shrinks) (6222122093578845294,2962421644754396743). 
-Last step was invoked with size of 9 and seed of (4433841434526414628,10849647515513166335).
-Replay directly at failing step with (4433841434526414628,10849647515513166335,9).
+Falsifiable, after 17 tests (7 shrinks) (8970542941151887700,11900194252214776137). 
+Last step was invoked with size of 18 and seed of (608152734067346691,7793991809601726571).
+Replay directly at failing step with (608152734067346691,7793991809601726571,18).
 Original:
-[nan; nan; nan; -0.0; 0.0; -0.0876450578]
+[0.0; -0.0; -0.06302797259; -6.133549132; nan; 0.0; 0.0; -2.964563598]
 Shrunk:
 [nan]
 with exception:
@@ -529,12 +536,12 @@ Check.QuickAll<ListProperties>()
 FsCheck now also prints the name of each test:
 --- Checking ListProperties ---
 ListProperties.reverse of reverse is original-Ok, passed 100 tests.
-ListProperties.reverse is original-Falsifiable, after 1 test (2 shrinks) (3621100779251874866,15471219836723607227). 
-Last step was invoked with size of 2 and seed of (7202775620075558492,4511068200415748093):
+ListProperties.reverse is original-Falsifiable, after 1 test (2 shrinks) (16146209738215544719,3164147295373270027). 
+Last step was invoked with size of 2 and seed of (3683359813140235915,16895227103473523027):
 Original:
-[1; -1]
+[-2; 0]
 Shrunk:
-[0; 1]
+[1; 0]
 with exception:
 System.Exception: Expected true, got false.
 Since all top level functions of a module are also compiled as static members of a class with the name of the module,
@@ -1015,26 +1022,19 @@ We also override ToString in each Operation so that counter-examples can be prin
 A specification can be checked as follows:
 Check.Quick (StateMachine.toProperty spec)
 
-Falsifiable, after 7 tests (2 shrinks) (17706996516827110184,3191068403699912417). 
-Last step was invoked with size of 8 and seed of (15501031102923974408,3043848505082987211).
-Replay directly at failing step with (15501031102923974408,3043848505082987211,8).
+Falsifiable, after 3 tests (2 shrinks) (10087448259587693234,7462128861360770081). 
+Last step was invoked with size of 4 and seed of (1388662400986594389,6998086681837054479).
+Replay directly at failing step with (1388662400986594389,6998086681837054479,4).
 Label of failing property: Inc: model = 5, actual = 6
 Original:
-(0, Setup Counter)
-inc -> 1
-dec -> 0
-inc -> 1
-inc -> 2
-inc -> 3
+(3, Setup Counter)
 inc -> 4
 inc -> 5
 inc -> 6
+dec -> 5
 
 Shrunk:
-(0, Setup Counter)
-inc -> 1
-inc -> 2
-inc -> 3
+(3, Setup Counter)
 inc -> 4
 inc -> 5
 
@@ -1246,7 +1246,7 @@ Gen.choose doesn't rely on the size argument, it's 0 in this example,
 but any value would do; it wouldn't change the result.
 While Gen.choose (0, 9) generates a single integer value, Gen.sample 0 10
 generates 10 sample values:
-[|3; 8; 4; 7; 3; 9; 4; 5; 0; 7|]
+[|8; 7; 7; 2; 8; 1; 5; 4; 1; 0|]
 If you supply values in the 'wrong order', Gen.choose will follow
 Postel's law and 'know
 what you meant':
@@ -1255,7 +1255,7 @@ Gen.choose (99, 42) |> Gen.sampleWithSize 0 10
 In this example, the first value is greater than the second value, but
 Gen.choose will happily interpret this as a range, and produce values between
 42 and 99, both included:
-[|75; 80; 48; 98; 56; 43; 85; 52; 56; 61|]
+[|84; 44; 45; 66; 99; 51; 70; 73; 75; 98|]
 Since both values are included, if you set both to the same value, you'll
 effectively constrain the generator to that single value, and it'll behave like
 Gen.constant.
@@ -1273,7 +1273,7 @@ Gen.elements [42; 1337; 7; -100; 1453; -273] |> Gen.sampleWithSize 0 10
 
 The result of this expression is a list of ten sample values. Each value is
 a single integer drawn from the collection of numbers:
-[|1337; 1337; -100; 1337; 7; 1337; 42; 1453; -100; 7|]
+[|-273; 7; -100; -273; -100; 1337; 7; -100; 7; -273|]
 All elements are equally likely to be drawn from the collection; we say that
 the random function has a uniform distribution. One easy way to affect the
 distribution is to put more than one identical element into the collection:
@@ -1281,7 +1281,7 @@ Gen.elements ["foo"; "foo"; "bar"] |> Gen.sampleWithSize 0 10
 
 In the above example, the value "foo" appears twice, so is twice as likely
 to be drawn from the collection:
-[|"foo"; "foo"; "foo"; "bar"; "bar"; "foo"; "foo"; "foo"; "foo"; "foo"|]
+[|"foo"; "foo"; "foo"; "foo"; "bar"; "foo"; "foo"; "bar"; "foo"; "foo"|]
 The above examples all use list values as input, but you can use any seq
 expression, including list and array values, as long as the sequence is
 finite.
@@ -1299,13 +1299,13 @@ Gen.growingElements ['a'; 'b'; 'c'; 'd'; 'e'; 'f'; 'g'; 'h'; 'i'; 'j'] |> Gen.sa
 
 The result of this expression is a list of ten sample values. Each value is
 a single character drawn from the segment ['a'; 'b'; 'c']:
-[|'b'; 'a'; 'c'; 'c'; 'c'; 'c'; 'c'; 'a'; 'c'; 'b'|]
+[|'b'; 'a'; 'a'; 'b'; 'b'; 'a'; 'b'; 'a'; 'b'; 'a'|]
 Let's run Gen.growingElements again, with the same input but with size 7:
 Gen.growingElements ['a'; 'b'; 'c'; 'd'; 'e'; 'f'; 'g'; 'h'; 'i'; 'j'] |> Gen.sampleWithSize 7 10
 
 The result of this expression is a list of ten sample values. Each value is
 now a single character drawn from the segment ['a'; 'b'; 'c'; 'd'; 'e'; 'f'; 'g']:
-[|'e'; 'e'; 'g'; 'd'; 'b'; 'g'; 'f'; 'c'; 'g'; 'c'|]
+[|'f'; 'd'; 'b'; 'a'; 'g'; 'a'; 'f'; 'b'; 'f'; 'e'|]
 The above examples all use list values as input, but you can use any seq
 expression, including list and array values, as long as the sequence is
 finite.
@@ -1319,7 +1319,7 @@ Gen.choose (0, 127) |> Gen.map byte |> Gen.sampleWithSize 0 10
 
 This example uses the byte function to cast any int created by
 Gen.choose (0, 127) to a byte value:
-[|2uy; 43uy; 16uy; 12uy; 82uy; 76uy; 13uy; 102uy; 99uy; 59uy|]
+[|92uy; 118uy; 86uy; 5uy; 2uy; 11uy; 52uy; 104uy; 27uy; 125uy|]
 This is only a basic example of the concept of Gen.map. In this particular
 example, you could also have used Gen.elements [0uy..127uy] to achieve the
 same result without using Gen.map, so let's consider a second
@@ -1333,10 +1333,10 @@ Gen.choose (1, 30)
 
 In this example, the generated DateTime value is immediately formatted as
 a string, so that the output is more readable:
-[|"2019-11-03 00:00:00Z"; "2019-11-26 00:00:00Z"; "2019-11-03 00:00:00Z";
-  "2019-11-16 00:00:00Z"; "2019-11-25 00:00:00Z"; "2019-11-24 00:00:00Z";
-  "2019-11-20 00:00:00Z"; "2019-11-10 00:00:00Z"; "2019-11-26 00:00:00Z";
-  "2019-11-29 00:00:00Z"|]
+[|"2019-11-20 00:00:00Z"; "2019-11-03 00:00:00Z"; "2019-11-20 00:00:00Z";
+  "2019-11-06 00:00:00Z"; "2019-11-20 00:00:00Z"; "2019-11-09 00:00:00Z";
+  "2019-11-18 00:00:00Z"; "2019-11-15 00:00:00Z"; "2019-11-23 00:00:00Z";
+  "2019-11-19 00:00:00Z"|]
 This causes the resulting generator to have the type Gen<string>, but if
 you omit calling ToString "u", its type would have been Gen<DateTime>.
 Lists
@@ -1350,7 +1350,7 @@ Gen.constant 42 |> Gen.listOf |> Gen.sampleWithSize 1 10
 This combination uses Gen.constant 42 as an individual generator, and then
 generates lists containing the number 42. While the value(s) in the list is
 always 42, the length of the generated lists varies.
-[|[]; [42]; []; []; [42]; []; []; []; [42]; []|]
+[|[]; [42]; []; []; []; [42]; []; [42]; [42]; []|]
 The length of the generated list is determined by the size argument. In
 this example, the size argument is 1, so the generated lists are short.
 Note that while there's a correlation beteen size and the length of the
@@ -1361,10 +1361,10 @@ Gen.choose (24, 42) |> Gen.listOfLength 5 |> Gen.sampleWithSize 0 10
 This example uses Gen.choose (24, 42) in order to generate individual
 integer values between 24 and 42. It then pipes this generator into
 Gen.listOfLength 5 in order to generate lists with exactly five elements:
-[|[38; 30; 33; 42; 31]; [35; 39; 26; 24; 26]; [36; 30; 24; 35; 36];
-  [33; 41; 34; 29; 39]; [30; 37; 30; 42; 24]; [31; 38; 29; 34; 38];
-  [37; 41; 33; 30; 33]; [29; 30; 32; 29; 24]; [26; 36; 27; 34; 28];
-  [41; 32; 26; 29; 36]|]
+[|[35; 35; 39; 40; 28]; [38; 37; 38; 28; 36]; [33; 25; 32; 35; 28];
+  [36; 25; 39; 40; 37]; [42; 24; 40; 34; 37]; [25; 38; 31; 35; 42];
+  [41; 31; 41; 25; 33]; [24; 27; 24; 27; 35]; [41; 26; 34; 33; 33];
+  [38; 35; 35; 29; 38]|]
 Notice that all sample lists have exactly five elements.
 You can also use Gen.nonEmptyListOf to create lists that are guaranteed to
 have at least one element. Like the other list generators, it uses a
@@ -1374,10 +1374,10 @@ Gen.elements ["foo"; "bar"; "baz"] |> Gen.nonEmptyListOf |> Gen.sampleWithSize 2
 Like Gen.listOf, Gen.nonEmptyListOf uses size to control the length
 of the generated lists. They may still be small, but the larger the size
 argument, the larger the lists may become.
-[|["foo"; "foo"; "bar"; "bar"; "baz"; "bar"];
-  ["baz"; "bar"; "bar"; "bar"; "baz"; "bar"];
-  ["foo"; "foo"; "foo"; "bar"; "bar"; "bar"; "bar"; "baz"; "bar"; "baz"; "baz";
-   "baz"; "bar"]; ["baz"; "baz"; "bar"]|]
+[|["bar"; "baz"; "bar"; "bar"; "baz"];
+  ["baz"; "foo"; "bar"; "foo"; "bar"; "baz"; "bar"; "baz"; "foo"; "baz"; "baz";
+   "bar"; "baz"; "baz"; "foo"]; ["bar"; "foo"; "baz"; "bar"; "baz"];
+  ["foo"; "bar"; "bar"; "baz"; "bar"]|]
 In this example, each element is drawn from the small set "foo", "bar", and
 "baz". The lists are guaranteed to have at least a single element, but may be
 longer.
@@ -1393,9 +1393,9 @@ Since Gen.shuffle doesn't rely on the size argument, it's 0 in this
 example, but any value would do; it wouldn't change the result.
 The result of this expression is a list of lists, where each list contains
 the original input list, but shuffled:
-[|[|"baz"; "foo"; "bar"; "qux"|]; [|"foo"; "baz"; "bar"; "qux"|];
-  [|"baz"; "foo"; "qux"; "bar"|]; [|"qux"; "foo"; "bar"; "baz"|];
-  [|"qux"; "baz"; "foo"; "bar"|]; [|"qux"; "baz"; "foo"; "bar"|]|]
+[|[|"bar"; "qux"; "baz"; "foo"|]; [|"foo"; "baz"; "qux"; "bar"|];
+  [|"foo"; "qux"; "baz"; "bar"|]; [|"qux"; "baz"; "bar"; "foo"|];
+  [|"foo"; "bar"; "qux"; "baz"|]; [|"qux"; "bar"; "foo"; "baz"|]|]
 The above example uses a list value as input, but you can use any seq
 expression, including list and array values, as long as the sequence is
 finite.
@@ -1416,8 +1416,8 @@ Gen.choose (-100, 100) |> Gen.two |> Gen.sampleWithSize 0 10
 Gen.two uses a single-value generator to create a generator of two-element
 tuples. This example generates 10 sample points, where each coordinate is
 between -100 and 100:
-[|(52, -95); (-30, -91); (-21, 51); (48, -21); (19, -10); (-64, 86); (57, 7);
-  (-53, 85); (-93, -68); (2, 10)|]
+[|(25, -26); (-71, -100); (61, 75); (-78, -78); (-11, 66); (-30, -94);
+  (-67, -17); (-49, -30); (90, -81); (-77, 80)|]
 If you want to model a coordinate system in three-dimensional space, you may
 decide to use floating points instead:
 Gen.elements [-10.0..0.01..10.0] |> Gen.three |> Gen.sampleWithSize 0 10
@@ -1426,9 +1426,9 @@ In this example, you first use Gen.elements to draw a floating point value
 from between -10 and 10, with two decimals; that defines a Gen<float>.
 Second, Gen.three takes that Gen<float> and turns it into a
 Gen<float * float * float>:
-[|(4.87, -3.69, -2.38); (-5.62, 1.98, -1.87); (-8.39, 1.85, 4.11);
-  (3.63, -0.93, -3.41); (2.82, 7.98, -0.15); (-2.22, -0.31, 8.93);
-  (1.95, 0.16, -3.18); (2.54, -2.01, 7.0); (5.7, 8.6, 3.19); (0.06, -8.5, -8.54)|]
+[|(-9.38, -8.32, 6.35); (-8.26, -7.1, 2.94); (-1.52, -8.16, -3.09);
+  (6.53, 7.61, -0.9); (-9.7, 4.85, 9.4); (3.25, 7.13, 8.29); (4.24, 1.23, 1.7);
+  (6.05, 2.88, -9.96); (2.54, 7.55, -2.29); (4.55, -3.15, 4.32)|]
 Finally, Gen.four transforms a single-value generator into a generator of
 four-element tuples. As all the other combinators in the Gen module, you
 can combine it with other functions to define more specific values. Imagine,
@@ -1450,8 +1450,8 @@ Third, you can pipe that generator into Gen.map, using the constructor
 overload of Version that takes four integers; in F# 4, constructors can be
 treated as functions, and a constructor with four arguments can be treated as a
 function that takes a four-element tuple.
-[|"5.3.7.1"; "6.8.6.7"; "8.0.1.8"; "9.6.5.9"; "9.6.2.8"; "8.8.2.3"; "5.5.5.3";
-  "3.4.1.4"; "8.9.5.4"; "7.9.3.1"|]
+[|"0.7.9.3"; "0.6.1.6"; "0.1.7.5"; "7.8.1.6"; "0.2.5.1"; "8.5.4.2"; "5.6.5.1";
+  "7.9.1.6"; "1.5.4.4"; "4.1.0.0"|]
 This example composes the Version constructor with the string function,
 in order to produce a more readable output. The resulting generator has the
 type Gen<string>, but if you remove the string composition, the type would
@@ -1474,8 +1474,8 @@ Gen.choose (1, 100)
 
 This expression generates 10 sample lists, each containing two different
 numbers:
-[|[81; 96]; [1; 88]; [46; 29]; [70; 55]; [67; 72]; [89; 2]; [51; 100]; [10; 5];
-  [17; 75]; [98; 34]|]
+[|[82; 9]; [45; 37]; [24; 74]; [25; 33]; [87; 65]; [3; 59]; [20; 45]; [64; 77];
+  [20; 3]; [13; 94]|]
 When using Gen.filter, be sure to provide a predicate with a high chance
 of returning true. If the predicate discards 'too many' candidates, it may
 cause tests to run slower, or to not terminate at all. If your filter is
@@ -1616,9 +1616,12 @@ let mapRec (Fun f) (l:list<int>) =
       lazy (List.map f l = ((*f <|*) List.head l) :: List.map f (List.tail l))
 Check.Quick mapRec
 
-Falsifiable, after 1 test (0 shrinks) (16407225596337142791,9980540622768011905). 
-Last step was invoked with size of 3 and seed of (15023365278686181315,17003805875138270743):
+Falsifiable, after 1 test (1 shrink) (14743604162515718455,7829083590777168863). 
+Last step was invoked with size of 2 and seed of (18388120313709374653,8928089096665063243):
 Original:
+{ 0->-1 }
+[0]
+Shrunk:
 { 0->1 }
 [0]
 with exception:
@@ -1668,13 +1671,12 @@ let (.=.) left right = left = right |> Prop.label (sprintf "%A = %A" left right)
 let testCompare (i:int) (j:int) = 2*i+1  .=. 2*j-1
 Check.Quick testCompare
 
-Falsifiable, after 3 tests (3 shrinks) (5402073103309519350,8193260362427823847). 
-Last step was invoked with size of 4 and seed of (276631440142415175,6520545709505150863).
-Replay directly at failing step with (276631440142415175,6520545709505150863,4).
+Falsifiable, after 1 test (3 shrinks) (956372129842102141,7086194551652772329). 
+Last step was invoked with size of 2 and seed of (10887653400701139940,10631654413437559329):
 Label of failing property: 1 = -1
 Original:
--3
--1
+1
+-2
 Shrunk:
 0
 0
@@ -2271,40 +2273,40 @@ Config.WithRunner
 WithRunner 
 Config.WithStartSize 
 WithStartSize 
-Config.ArbMap 
-ArbMap 
-Config.StartSize 
-StartSize 
-Config.MaxTest 
-MaxTest 
-Config.MaxRejected 
-MaxRejected 
 Config.Name 
 Name 
-Config.EndSize 
-EndSize 
-Config.Replay 
-Replay 
-Config.QuietOnSuccess 
-QuietOnSuccess 
-Config.Every 
-Every 
-Config.ParallelRunConfig 
-ParallelRunConfig 
-Config.EveryShrink 
-EveryShrink 
 Config.Runner 
 Runner 
+Config.StartSize 
+StartSize 
+Config.QuietOnSuccess 
+QuietOnSuccess 
+Config.MaxTest 
+MaxTest 
+Config.ArbMap 
+ArbMap 
+Config.EveryShrink 
+EveryShrink 
+Config.MaxRejected 
+MaxRejected 
+Config.Every 
+Every 
+Config.Replay 
+Replay 
+Config.EndSize 
+EndSize 
+Config.ParallelRunConfig 
+ParallelRunConfig 
+Config.Quick 
+Quick 
+Config.VerboseThrowOnFailure 
+VerboseThrowOnFailure 
 Config.QuickThrowOnFailure 
 QuickThrowOnFailure 
 Config.Default 
 Default 
-Config.Quick 
-Quick 
 Config.Verbose 
-Verbose 
-Config.VerboseThrowOnFailure 
-VerboseThrowOnFailure
+Verbose
 
 ### [Config.WithArbitrary](https://fscheck.github.io/FsCheck/reference/fscheck-config.html#WithArbitrary)
 
@@ -2378,10 +2380,17 @@ Config.WithStartSize
 WithStartSize 
 Returns a new Config with specified StartSize
 
-### [Config.ArbMap](https://fscheck.github.io/FsCheck/reference/fscheck-config.html#ArbMap)
+### [Config.Name](https://fscheck.github.io/FsCheck/reference/fscheck-config.html#Name)
 
-Config.ArbMap 
-ArbMap
+Config.Name 
+Name 
+Name of the test.
+
+### [Config.Runner](https://fscheck.github.io/FsCheck/reference/fscheck-config.html#Runner)
+
+Config.Runner 
+Runner 
+A custom test runner, e.g. to integrate with a test framework like xUnit or NUnit.
 
 ### [Config.StartSize](https://fscheck.github.io/FsCheck/reference/fscheck-config.html#StartSize)
 
@@ -2389,53 +2398,22 @@ Config.StartSize
 StartSize 
 The size to use for the first test.
 
-### [Config.MaxTest](https://fscheck.github.io/FsCheck/reference/fscheck-config.html#MaxTest)
-
-Config.MaxTest 
-MaxTest 
-The maximum number of tests that are run.
-
-### [Config.MaxRejected](https://fscheck.github.io/FsCheck/reference/fscheck-config.html#MaxRejected)
-
-Config.MaxRejected 
-MaxRejected 
-The maximum number of tests where values are rejected, e.g. as the result of ==>
-
-### [Config.Name](https://fscheck.github.io/FsCheck/reference/fscheck-config.html#Name)
-
-Config.Name 
-Name 
-Name of the test.
-
-### [Config.EndSize](https://fscheck.github.io/FsCheck/reference/fscheck-config.html#EndSize)
-
-Config.EndSize 
-EndSize 
-The size to use for the last test, when all the tests are passing. The size increases linearly between Start- and EndSize.
-
-### [Config.Replay](https://fscheck.github.io/FsCheck/reference/fscheck-config.html#Replay)
-
-Config.Replay 
-Replay 
-If set, the seed to use to start testing. Allows reproduction of previous runs.
-
 ### [Config.QuietOnSuccess](https://fscheck.github.io/FsCheck/reference/fscheck-config.html#QuietOnSuccess)
 
 Config.QuietOnSuccess 
 QuietOnSuccess 
 If set, suppresses the output from the test if the test is successful.
 
-### [Config.Every](https://fscheck.github.io/FsCheck/reference/fscheck-config.html#Every)
+### [Config.MaxTest](https://fscheck.github.io/FsCheck/reference/fscheck-config.html#MaxTest)
 
-Config.Every 
-Every 
-What to print when new arguments args are generated in test n
+Config.MaxTest 
+MaxTest 
+The maximum number of tests that are run.
 
-### [Config.ParallelRunConfig](https://fscheck.github.io/FsCheck/reference/fscheck-config.html#ParallelRunConfig)
+### [Config.ArbMap](https://fscheck.github.io/FsCheck/reference/fscheck-config.html#ArbMap)
 
-Config.ParallelRunConfig 
-ParallelRunConfig 
-If set, inputs for property generation and property evaluation will be run in parallel.
+Config.ArbMap 
+ArbMap
 
 ### [Config.EveryShrink](https://fscheck.github.io/FsCheck/reference/fscheck-config.html#EveryShrink)
 
@@ -2443,11 +2421,48 @@ Config.EveryShrink
 EveryShrink 
 What to print every time a counter-example is successfully shrunk
 
-### [Config.Runner](https://fscheck.github.io/FsCheck/reference/fscheck-config.html#Runner)
+### [Config.MaxRejected](https://fscheck.github.io/FsCheck/reference/fscheck-config.html#MaxRejected)
 
-Config.Runner 
-Runner 
-A custom test runner, e.g. to integrate with a test framework like xUnit or NUnit.
+Config.MaxRejected 
+MaxRejected 
+The maximum number of tests where values are rejected, e.g. as the result of ==>
+
+### [Config.Every](https://fscheck.github.io/FsCheck/reference/fscheck-config.html#Every)
+
+Config.Every 
+Every 
+What to print when new arguments args are generated in test n
+
+### [Config.Replay](https://fscheck.github.io/FsCheck/reference/fscheck-config.html#Replay)
+
+Config.Replay 
+Replay 
+If set, the seed to use to start testing. Allows reproduction of previous runs.
+
+### [Config.EndSize](https://fscheck.github.io/FsCheck/reference/fscheck-config.html#EndSize)
+
+Config.EndSize 
+EndSize 
+The size to use for the last test, when all the tests are passing. The size increases linearly between Start- and EndSize.
+
+### [Config.ParallelRunConfig](https://fscheck.github.io/FsCheck/reference/fscheck-config.html#ParallelRunConfig)
+
+Config.ParallelRunConfig 
+ParallelRunConfig 
+If set, inputs for property generation and property evaluation will be run in parallel.
+
+### [Config.Quick](https://fscheck.github.io/FsCheck/reference/fscheck-config.html#Quick)
+
+Config.Quick 
+Quick 
+The quick configuration only prints a summary result at the end of the test.
+
+### [Config.VerboseThrowOnFailure](https://fscheck.github.io/FsCheck/reference/fscheck-config.html#VerboseThrowOnFailure)
+
+Config.VerboseThrowOnFailure 
+VerboseThrowOnFailure 
+Like the Verbose configuration, only throws an exception with the error message if the test fails or is exhausted.
+Useful for use within other unit testing frameworks that usually adopt this methodology to signal failure.
 
 ### [Config.QuickThrowOnFailure](https://fscheck.github.io/FsCheck/reference/fscheck-config.html#QuickThrowOnFailure)
 
@@ -2462,24 +2477,11 @@ Config.Default
 Default 
 The default configuration is the quick configuration.
 
-### [Config.Quick](https://fscheck.github.io/FsCheck/reference/fscheck-config.html#Quick)
-
-Config.Quick 
-Quick 
-The quick configuration only prints a summary result at the end of the test.
-
 ### [Config.Verbose](https://fscheck.github.io/FsCheck/reference/fscheck-config.html#Verbose)
 
 Config.Verbose 
 Verbose 
 The verbose configuration prints each generated argument.
-
-### [Config.VerboseThrowOnFailure](https://fscheck.github.io/FsCheck/reference/fscheck-config.html#VerboseThrowOnFailure)
-
-Config.VerboseThrowOnFailure 
-VerboseThrowOnFailure 
-Like the Verbose configuration, only throws an exception with the error message if the test fails or is exhausted.
-Useful for use within other unit testing frameworks that usually adopt this methodology to signal failure.
 
 ### [ConfigExtensions](https://fscheck.github.io/FsCheck/reference/fscheck-configextensions.html)
 
@@ -3012,10 +3014,10 @@ Outcome
  
 Outcome.IsPassed 
 IsPassed 
-Outcome.IsFailed 
-IsFailed 
 Outcome.IsRejected 
 IsRejected 
+Outcome.IsFailed 
+IsFailed 
 Outcome.Failed 
 Failed 
 Outcome.Passed 
@@ -3028,15 +3030,15 @@ Rejected
 Outcome.IsPassed 
 IsPassed
 
-### [Outcome.IsFailed](https://fscheck.github.io/FsCheck/reference/fscheck-outcome.html#IsFailed)
-
-Outcome.IsFailed 
-IsFailed
-
 ### [Outcome.IsRejected](https://fscheck.github.io/FsCheck/reference/fscheck-outcome.html#IsRejected)
 
 Outcome.IsRejected 
 IsRejected
+
+### [Outcome.IsFailed](https://fscheck.github.io/FsCheck/reference/fscheck-outcome.html#IsFailed)
+
+Outcome.IsFailed 
+IsFailed
 
 ### [Outcome.Failed](https://fscheck.github.io/FsCheck/reference/fscheck-outcome.html#Failed)
 
@@ -3602,12 +3604,12 @@ Machine<'Actual, 'Model>.Next
 Next 
 Machine<'Actual, 'Model>.ShrinkOperations 
 ShrinkOperations 
-Machine<'Actual, 'Model>.MaxNumberOfCommands 
-MaxNumberOfCommands 
 Machine<'Actual, 'Model>.Setup 
 Setup 
 Machine<'Actual, 'Model>.TearDown 
-TearDown
+TearDown 
+Machine<'Actual, 'Model>.MaxNumberOfCommands 
+MaxNumberOfCommands
 
 ### [Machine<'Actual, 'Model>.``.ctor``](https://fscheck.github.io/FsCheck/reference/fscheck-experimental-machine-2.html#``.ctor``)
 
@@ -3632,11 +3634,6 @@ if its precondition does not hold.
 Machine<'Actual, 'Model>.ShrinkOperations 
 ShrinkOperations
 
-### [Machine<'Actual, 'Model>.MaxNumberOfCommands](https://fscheck.github.io/FsCheck/reference/fscheck-experimental-machine-2.html#MaxNumberOfCommands)
-
-Machine<'Actual, 'Model>.MaxNumberOfCommands 
-MaxNumberOfCommands
-
 ### [Machine<'Actual, 'Model>.Setup](https://fscheck.github.io/FsCheck/reference/fscheck-experimental-machine-2.html#Setup)
 
 Machine<'Actual, 'Model>.Setup 
@@ -3646,6 +3643,11 @@ Setup
 
 Machine<'Actual, 'Model>.TearDown 
 TearDown
+
+### [Machine<'Actual, 'Model>.MaxNumberOfCommands](https://fscheck.github.io/FsCheck/reference/fscheck-experimental-machine-2.html#MaxNumberOfCommands)
+
+Machine<'Actual, 'Model>.MaxNumberOfCommands 
+MaxNumberOfCommands
 
 ### [MachineRun<'Actual, 'Model>](https://fscheck.github.io/FsCheck/reference/fscheck-experimental-machinerun-2.html)
 
@@ -3795,25 +3797,25 @@ OperationResult<'a>
  
 OperationResult<'a>.``.ctor`` 
 ``.ctor`` 
-OperationResult<'a>.V 
-V 
 OperationResult<'a>.Counter 
-Counter
+Counter 
+OperationResult<'a>.V 
+V
 
 ### [OperationResult<'a>.``.ctor``](https://fscheck.github.io/FsCheck/reference/fscheck-experimental-operationresult-1.html#``.ctor``)
 
 OperationResult<'a>.``.ctor`` 
 ``.ctor``
 
-### [OperationResult<'a>.V](https://fscheck.github.io/FsCheck/reference/fscheck-experimental-operationresult-1.html#V)
-
-OperationResult<'a>.V 
-V
-
 ### [OperationResult<'a>.Counter](https://fscheck.github.io/FsCheck/reference/fscheck-experimental-operationresult-1.html#Counter)
 
 OperationResult<'a>.Counter 
 Counter
+
+### [OperationResult<'a>.V](https://fscheck.github.io/FsCheck/reference/fscheck-experimental-operationresult-1.html#V)
+
+OperationResult<'a>.V 
+V
 
 ### [Setup<'Actual, 'Model>](https://fscheck.github.io/FsCheck/reference/fscheck-experimental-setup-2.html)
 
@@ -6423,73 +6425,29 @@ PropertyAttribute
 Run this method as an FsCheck test. 
 PropertyAttribute.``.ctor`` 
 ``.ctor`` 
-PropertyAttribute.Arbitrary 
-Arbitrary 
-PropertyAttribute.StartSize 
-StartSize 
-PropertyAttribute.MaxTest 
-MaxTest 
-PropertyAttribute.EndSize 
-EndSize 
-PropertyAttribute.Replay 
-Replay 
-PropertyAttribute.QuietOnSuccess 
-QuietOnSuccess 
 PropertyAttribute.MaxFail 
 MaxFail 
 PropertyAttribute.Verbose 
 Verbose 
 PropertyAttribute.Parallelism 
-Parallelism
+Parallelism 
+PropertyAttribute.Replay 
+Replay 
+PropertyAttribute.EndSize 
+EndSize 
+PropertyAttribute.StartSize 
+StartSize 
+PropertyAttribute.MaxTest 
+MaxTest 
+PropertyAttribute.QuietOnSuccess 
+QuietOnSuccess 
+PropertyAttribute.Arbitrary 
+Arbitrary
 
 ### [PropertyAttribute.``.ctor``](https://fscheck.github.io/FsCheck/reference/fscheck-nunit-propertyattribute.html#``.ctor``)
 
 PropertyAttribute.``.ctor`` 
 ``.ctor``
-
-### [PropertyAttribute.Arbitrary](https://fscheck.github.io/FsCheck/reference/fscheck-nunit-propertyattribute.html#Arbitrary)
-
-PropertyAttribute.Arbitrary 
-Arbitrary 
-The Arbitrary instances to use for this test method. The Arbitrary instances
-are merged in back to front order i.e. instances for the same generated type
-at the front of the array will override those at the back.
-
-### [PropertyAttribute.StartSize](https://fscheck.github.io/FsCheck/reference/fscheck-nunit-propertyattribute.html#StartSize)
-
-PropertyAttribute.StartSize 
-StartSize 
-The size to use for the first test.
-
-### [PropertyAttribute.MaxTest](https://fscheck.github.io/FsCheck/reference/fscheck-nunit-propertyattribute.html#MaxTest)
-
-PropertyAttribute.MaxTest 
-MaxTest 
-The maximum number of tests that are run.
-
-### [PropertyAttribute.EndSize](https://fscheck.github.io/FsCheck/reference/fscheck-nunit-propertyattribute.html#EndSize)
-
-PropertyAttribute.EndSize 
-EndSize 
-The size to use for the last test, when all the tests are passing. The size increases linearly between Start- and EndSize.
-
-### [PropertyAttribute.Replay](https://fscheck.github.io/FsCheck/reference/fscheck-nunit-propertyattribute.html#Replay)
-
-PropertyAttribute.Replay 
-Replay 
-If set, the seed to use to start testing. Allows reproduction of previous runs. You can just paste
-the tuple from the output window, e.g. 12344,12312 or (123,123).
-
-### [PropertyAttribute.QuietOnSuccess](https://fscheck.github.io/FsCheck/reference/fscheck-nunit-propertyattribute.html#QuietOnSuccess)
-
-PropertyAttribute.QuietOnSuccess 
-QuietOnSuccess 
-If set, suppresses the output from the test if the test is successful. This can be useful when running tests
-with TestDriven.net, because TestDriven.net pops up the Output window in Visual Studio if a test fails; thus,
-when conditioned to that behaviour, it's always a bit jarring to receive output from passing tests.
-The default is false, which means that FsCheck will also output test results on success, but if set to true,
-FsCheck will suppress output in the case of a passing test. This setting doesn't affect the behaviour in case of
-test failures.
 
 ### [PropertyAttribute.MaxFail](https://fscheck.github.io/FsCheck/reference/fscheck-nunit-propertyattribute.html#MaxFail)
 
@@ -6509,6 +6467,50 @@ PropertyAttribute.Parallelism
 Parallelism 
 If set, run tests in parallel. Useful for Task/async related work and heavy number crunching
 Environment.ProcessorCount have been found to be useful default.
+
+### [PropertyAttribute.Replay](https://fscheck.github.io/FsCheck/reference/fscheck-nunit-propertyattribute.html#Replay)
+
+PropertyAttribute.Replay 
+Replay 
+If set, the seed to use to start testing. Allows reproduction of previous runs. You can just paste
+the tuple from the output window, e.g. 12344,12312 or (123,123).
+
+### [PropertyAttribute.EndSize](https://fscheck.github.io/FsCheck/reference/fscheck-nunit-propertyattribute.html#EndSize)
+
+PropertyAttribute.EndSize 
+EndSize 
+The size to use for the last test, when all the tests are passing. The size increases linearly between Start- and EndSize.
+
+### [PropertyAttribute.StartSize](https://fscheck.github.io/FsCheck/reference/fscheck-nunit-propertyattribute.html#StartSize)
+
+PropertyAttribute.StartSize 
+StartSize 
+The size to use for the first test.
+
+### [PropertyAttribute.MaxTest](https://fscheck.github.io/FsCheck/reference/fscheck-nunit-propertyattribute.html#MaxTest)
+
+PropertyAttribute.MaxTest 
+MaxTest 
+The maximum number of tests that are run.
+
+### [PropertyAttribute.QuietOnSuccess](https://fscheck.github.io/FsCheck/reference/fscheck-nunit-propertyattribute.html#QuietOnSuccess)
+
+PropertyAttribute.QuietOnSuccess 
+QuietOnSuccess 
+If set, suppresses the output from the test if the test is successful. This can be useful when running tests
+with TestDriven.net, because TestDriven.net pops up the Output window in Visual Studio if a test fails; thus,
+when conditioned to that behaviour, it's always a bit jarring to receive output from passing tests.
+The default is false, which means that FsCheck will also output test results on success, but if set to true,
+FsCheck will suppress output in the case of a passing test. This setting doesn't affect the behaviour in case of
+test failures.
+
+### [PropertyAttribute.Arbitrary](https://fscheck.github.io/FsCheck/reference/fscheck-nunit-propertyattribute.html#Arbitrary)
+
+PropertyAttribute.Arbitrary 
+Arbitrary 
+The Arbitrary instances to use for this test method. The Arbitrary instances
+are merged in back to front order i.e. instances for the same generated type
+at the front of the array will override those at the back.
 
 ### [CheckExtensions](https://fscheck.github.io/FsCheck/reference/fscheck-xunit-checkextensions.html)
 
@@ -6575,80 +6577,35 @@ PropertyAttribute
 Run this method as an FsCheck test. 
 PropertyAttribute.``.ctor`` 
 ``.ctor`` 
-PropertyAttribute.Arbitrary 
-Arbitrary 
+PropertyAttribute.MaxRejected 
+MaxRejected 
+PropertyAttribute.Verbose 
+Verbose 
+PropertyAttribute.Parallelism 
+Parallelism 
+PropertyAttribute.Replay 
+Replay 
+PropertyAttribute.EndSize 
+EndSize 
 PropertyAttribute.StartSize 
 StartSize 
 PropertyAttribute.MaxTest 
 MaxTest 
-PropertyAttribute.MaxRejected 
-MaxRejected 
-PropertyAttribute.EndSize 
-EndSize 
-PropertyAttribute.Replay 
-Replay 
 PropertyAttribute.QuietOnSuccess 
 QuietOnSuccess 
-PropertyAttribute.Verbose 
-Verbose 
-PropertyAttribute.Parallelism 
-Parallelism
+PropertyAttribute.Arbitrary 
+Arbitrary
 
 ### [PropertyAttribute.``.ctor``](https://fscheck.github.io/FsCheck/reference/fscheck-xunit-propertyattribute.html#``.ctor``)
 
 PropertyAttribute.``.ctor`` 
 ``.ctor``
 
-### [PropertyAttribute.Arbitrary](https://fscheck.github.io/FsCheck/reference/fscheck-xunit-propertyattribute.html#Arbitrary)
-
-PropertyAttribute.Arbitrary 
-Arbitrary 
-The Arbitrary instances to use for this test method. The Arbitrary instances
-are merged in back to front order i.e. instances for the same generated type
-at the front of the array will override those at the back.
-
-### [PropertyAttribute.StartSize](https://fscheck.github.io/FsCheck/reference/fscheck-xunit-propertyattribute.html#StartSize)
-
-PropertyAttribute.StartSize 
-StartSize 
-The size to use for the first test.
-
-### [PropertyAttribute.MaxTest](https://fscheck.github.io/FsCheck/reference/fscheck-xunit-propertyattribute.html#MaxTest)
-
-PropertyAttribute.MaxTest 
-MaxTest 
-The maximum number of tests that are run.
-
 ### [PropertyAttribute.MaxRejected](https://fscheck.github.io/FsCheck/reference/fscheck-xunit-propertyattribute.html#MaxRejected)
 
 PropertyAttribute.MaxRejected 
 MaxRejected 
 The maximum number of tests where values are rejected, e.g. as the result of ==>
-
-### [PropertyAttribute.EndSize](https://fscheck.github.io/FsCheck/reference/fscheck-xunit-propertyattribute.html#EndSize)
-
-PropertyAttribute.EndSize 
-EndSize 
-The size to use for the last test, when all the tests are passing. The size increases linearly between Start- and EndSize.
-
-### [PropertyAttribute.Replay](https://fscheck.github.io/FsCheck/reference/fscheck-xunit-propertyattribute.html#Replay)
-
-PropertyAttribute.Replay 
-Replay 
-If set, the seed to use to start testing. Allows reproduction of previous runs. You can just paste
-the tuple from the output window, e.g. 12344,12312 or (123,123).
-Additionally, you can also specify a start size as the third parameter, e.g. 12344,12312,10 or (123,123,10).
-
-### [PropertyAttribute.QuietOnSuccess](https://fscheck.github.io/FsCheck/reference/fscheck-xunit-propertyattribute.html#QuietOnSuccess)
-
-PropertyAttribute.QuietOnSuccess 
-QuietOnSuccess 
-If set, suppresses the output from the test if the test is successful. This can be useful when running tests
-with TestDriven.net, because TestDriven.net pops up the Output window in Visual Studio if a test fails; thus,
-when conditioned to that behaviour, it's always a bit jarring to receive output from passing tests.
-The default is false, which means that FsCheck will also output test results on success, but if set to true,
-FsCheck will suppress output in the case of a passing test. This setting doesn't affect the behaviour in case of
-test failures.
 
 ### [PropertyAttribute.Verbose](https://fscheck.github.io/FsCheck/reference/fscheck-xunit-propertyattribute.html#Verbose)
 
@@ -6662,6 +6619,51 @@ PropertyAttribute.Parallelism
 Parallelism 
 If set, run tests in parallel. Useful for Task/async related work and heavy number crunching
 Environment.ProcessorCount have been found to be useful default.
+
+### [PropertyAttribute.Replay](https://fscheck.github.io/FsCheck/reference/fscheck-xunit-propertyattribute.html#Replay)
+
+PropertyAttribute.Replay 
+Replay 
+If set, the seed to use to start testing. Allows reproduction of previous runs. You can just paste
+the tuple from the output window, e.g. 12344,12312 or (123,123).
+Additionally, you can also specify a start size as the third parameter, e.g. 12344,12312,10 or (123,123,10).
+
+### [PropertyAttribute.EndSize](https://fscheck.github.io/FsCheck/reference/fscheck-xunit-propertyattribute.html#EndSize)
+
+PropertyAttribute.EndSize 
+EndSize 
+The size to use for the last test, when all the tests are passing. The size increases linearly between Start- and EndSize.
+
+### [PropertyAttribute.StartSize](https://fscheck.github.io/FsCheck/reference/fscheck-xunit-propertyattribute.html#StartSize)
+
+PropertyAttribute.StartSize 
+StartSize 
+The size to use for the first test.
+
+### [PropertyAttribute.MaxTest](https://fscheck.github.io/FsCheck/reference/fscheck-xunit-propertyattribute.html#MaxTest)
+
+PropertyAttribute.MaxTest 
+MaxTest 
+The maximum number of tests that are run.
+
+### [PropertyAttribute.QuietOnSuccess](https://fscheck.github.io/FsCheck/reference/fscheck-xunit-propertyattribute.html#QuietOnSuccess)
+
+PropertyAttribute.QuietOnSuccess 
+QuietOnSuccess 
+If set, suppresses the output from the test if the test is successful. This can be useful when running tests
+with TestDriven.net, because TestDriven.net pops up the Output window in Visual Studio if a test fails; thus,
+when conditioned to that behaviour, it's always a bit jarring to receive output from passing tests.
+The default is false, which means that FsCheck will also output test results on success, but if set to true,
+FsCheck will suppress output in the case of a passing test. This setting doesn't affect the behaviour in case of
+test failures.
+
+### [PropertyAttribute.Arbitrary](https://fscheck.github.io/FsCheck/reference/fscheck-xunit-propertyattribute.html#Arbitrary)
+
+PropertyAttribute.Arbitrary 
+Arbitrary 
+The Arbitrary instances to use for this test method. The Arbitrary instances
+are merged in back to front order i.e. instances for the same generated type
+at the front of the array will override those at the back.
 
 ### [PropertyDiscoverer](https://fscheck.github.io/FsCheck/reference/fscheck-xunit-propertydiscoverer.html)
 
@@ -6833,80 +6835,35 @@ PropertyAttribute
 Run this method as an FsCheck test. 
 PropertyAttribute.``.ctor`` 
 ``.ctor`` 
-PropertyAttribute.Arbitrary 
-Arbitrary 
+PropertyAttribute.MaxRejected 
+MaxRejected 
+PropertyAttribute.Verbose 
+Verbose 
+PropertyAttribute.Parallelism 
+Parallelism 
+PropertyAttribute.Replay 
+Replay 
+PropertyAttribute.EndSize 
+EndSize 
 PropertyAttribute.StartSize 
 StartSize 
 PropertyAttribute.MaxTest 
 MaxTest 
-PropertyAttribute.MaxRejected 
-MaxRejected 
-PropertyAttribute.EndSize 
-EndSize 
-PropertyAttribute.Replay 
-Replay 
 PropertyAttribute.QuietOnSuccess 
 QuietOnSuccess 
-PropertyAttribute.Verbose 
-Verbose 
-PropertyAttribute.Parallelism 
-Parallelism
+PropertyAttribute.Arbitrary 
+Arbitrary
 
 ### [PropertyAttribute.``.ctor``](https://fscheck.github.io/FsCheck/reference/fscheck-xunit-propertyattribute-0.html#``.ctor``)
 
 PropertyAttribute.``.ctor`` 
 ``.ctor``
 
-### [PropertyAttribute.Arbitrary](https://fscheck.github.io/FsCheck/reference/fscheck-xunit-propertyattribute-0.html#Arbitrary)
-
-PropertyAttribute.Arbitrary 
-Arbitrary 
-The Arbitrary instances to use for this test method. The Arbitrary instances
-are merged in back to front order i.e. instances for the same generated type
-at the front of the array will override those at the back.
-
-### [PropertyAttribute.StartSize](https://fscheck.github.io/FsCheck/reference/fscheck-xunit-propertyattribute-0.html#StartSize)
-
-PropertyAttribute.StartSize 
-StartSize 
-The size to use for the first test.
-
-### [PropertyAttribute.MaxTest](https://fscheck.github.io/FsCheck/reference/fscheck-xunit-propertyattribute-0.html#MaxTest)
-
-PropertyAttribute.MaxTest 
-MaxTest 
-The maximum number of tests that are run.
-
 ### [PropertyAttribute.MaxRejected](https://fscheck.github.io/FsCheck/reference/fscheck-xunit-propertyattribute-0.html#MaxRejected)
 
 PropertyAttribute.MaxRejected 
 MaxRejected 
 The maximum number of tests where values are rejected, e.g. as the result of ==>
-
-### [PropertyAttribute.EndSize](https://fscheck.github.io/FsCheck/reference/fscheck-xunit-propertyattribute-0.html#EndSize)
-
-PropertyAttribute.EndSize 
-EndSize 
-The size to use for the last test, when all the tests are passing. The size increases linearly between Start- and EndSize.
-
-### [PropertyAttribute.Replay](https://fscheck.github.io/FsCheck/reference/fscheck-xunit-propertyattribute-0.html#Replay)
-
-PropertyAttribute.Replay 
-Replay 
-If set, the seed to use to start testing. Allows reproduction of previous runs. You can just paste
-the tuple from the output window, e.g. 12344,12312 or (123,123).
-Additionally, you can also specify a start size as the third parameter, e.g. 12344,12312,10 or (123,123,10).
-
-### [PropertyAttribute.QuietOnSuccess](https://fscheck.github.io/FsCheck/reference/fscheck-xunit-propertyattribute-0.html#QuietOnSuccess)
-
-PropertyAttribute.QuietOnSuccess 
-QuietOnSuccess 
-If set, suppresses the output from the test if the test is successful. This can be useful when running tests
-with TestDriven.net, because TestDriven.net pops up the Output window in Visual Studio if a test fails; thus,
-when conditioned to that behaviour, it's always a bit jarring to receive output from passing tests.
-The default is false, which means that FsCheck will also output test results on success, but if set to true,
-FsCheck will suppress output in the case of a passing test. This setting doesn't affect the behaviour in case of
-test failures.
 
 ### [PropertyAttribute.Verbose](https://fscheck.github.io/FsCheck/reference/fscheck-xunit-propertyattribute-0.html#Verbose)
 
@@ -6920,6 +6877,51 @@ PropertyAttribute.Parallelism
 Parallelism 
 If set, run tests in parallel. Useful for Task/async related work and heavy number crunching
 Environment.ProcessorCount have been found to be useful default.
+
+### [PropertyAttribute.Replay](https://fscheck.github.io/FsCheck/reference/fscheck-xunit-propertyattribute-0.html#Replay)
+
+PropertyAttribute.Replay 
+Replay 
+If set, the seed to use to start testing. Allows reproduction of previous runs. You can just paste
+the tuple from the output window, e.g. 12344,12312 or (123,123).
+Additionally, you can also specify a start size as the third parameter, e.g. 12344,12312,10 or (123,123,10).
+
+### [PropertyAttribute.EndSize](https://fscheck.github.io/FsCheck/reference/fscheck-xunit-propertyattribute-0.html#EndSize)
+
+PropertyAttribute.EndSize 
+EndSize 
+The size to use for the last test, when all the tests are passing. The size increases linearly between Start- and EndSize.
+
+### [PropertyAttribute.StartSize](https://fscheck.github.io/FsCheck/reference/fscheck-xunit-propertyattribute-0.html#StartSize)
+
+PropertyAttribute.StartSize 
+StartSize 
+The size to use for the first test.
+
+### [PropertyAttribute.MaxTest](https://fscheck.github.io/FsCheck/reference/fscheck-xunit-propertyattribute-0.html#MaxTest)
+
+PropertyAttribute.MaxTest 
+MaxTest 
+The maximum number of tests that are run.
+
+### [PropertyAttribute.QuietOnSuccess](https://fscheck.github.io/FsCheck/reference/fscheck-xunit-propertyattribute-0.html#QuietOnSuccess)
+
+PropertyAttribute.QuietOnSuccess 
+QuietOnSuccess 
+If set, suppresses the output from the test if the test is successful. This can be useful when running tests
+with TestDriven.net, because TestDriven.net pops up the Output window in Visual Studio if a test fails; thus,
+when conditioned to that behaviour, it's always a bit jarring to receive output from passing tests.
+The default is false, which means that FsCheck will also output test results on success, but if set to true,
+FsCheck will suppress output in the case of a passing test. This setting doesn't affect the behaviour in case of
+test failures.
+
+### [PropertyAttribute.Arbitrary](https://fscheck.github.io/FsCheck/reference/fscheck-xunit-propertyattribute-0.html#Arbitrary)
+
+PropertyAttribute.Arbitrary 
+Arbitrary 
+The Arbitrary instances to use for this test method. The Arbitrary instances
+are merged in back to front order i.e. instances for the same generated type
+at the front of the array will override those at the back.
 
 ### [PropertyDiscoverer](https://fscheck.github.io/FsCheck/reference/fscheck-xunit-propertydiscoverer-0.html)
 

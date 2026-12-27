@@ -222,11 +222,11 @@ Prop.ForAll((Func&lt;<span class="k">int</span>[], <span class="k">bool</span>&g
 <pre class="fssnip highlighted"><code lang="fsharp"><span class="k">let</span> <span data-fsdocs-tip="fs10" data-fsdocs-tip-unique="15" class="fn">revIsOrig</span> <span class="pn">(</span><span data-fsdocs-tip="fs3" data-fsdocs-tip-unique="16" class="fn">xs</span><span class="pn">:</span><span data-fsdocs-tip="fs4" data-fsdocs-tip-unique="17" class="rt">list</span><span class="pn">&lt;</span><span data-fsdocs-tip="fs5" data-fsdocs-tip-unique="18" class="vt">int</span><span class="pn">&gt;</span><span class="pn">)</span> <span class="o">=</span> <span data-fsdocs-tip="fs6" data-fsdocs-tip-unique="19" class="m">List</span><span class="pn">.</span><span data-fsdocs-tip="fs7" data-fsdocs-tip-unique="20" class="id">rev</span> <span data-fsdocs-tip="fs3" data-fsdocs-tip-unique="21" class="fn">xs</span> <span class="o">=</span> <span data-fsdocs-tip="fs3" data-fsdocs-tip-unique="22" class="fn">xs</span>
 <span data-fsdocs-tip="fs8" data-fsdocs-tip-unique="23" class="rt">Check</span><span class="pn">.</span><span data-fsdocs-tip="fs9" data-fsdocs-tip-unique="24" class="id">Quick</span> <span data-fsdocs-tip="fs10" data-fsdocs-tip-unique="25" class="fn">revIsOrig</span>
 </code></pre>
-<table class="pre"><tr><td><pre><code>Falsifiable, after 3 tests (2 shrinks) (3469625241648231580,10457760963846162097). 
-Last step was invoked with size of 4 and seed of (18049846384052835765,8010492880672050043).
-Replay directly at failing step with (18049846384052835765,8010492880672050043,4).
+<table class="pre"><tr><td><pre><code>Falsifiable, after 5 tests (4 shrinks) (12797668662941861236,17570364990893818123). 
+Last step was invoked with size of 6 and seed of (16911964926348539931,3367473716273211257).
+Replay directly at failing step with (16911964926348539931,3367473716273211257,6).
 Original:
-[0; 0; 0; 1]
+[-1; -1; 0; -1; 0; 1]
 Shrunk:
 [0; 1]
 with exception:
@@ -254,11 +254,11 @@ To see this error, ask FsCheck to generate lists of floats:</p>
 <pre class="fssnip highlighted"><code lang="fsharp"><span class="k">let</span> <span data-fsdocs-tip="fs11" data-fsdocs-tip-unique="26" class="fn">revRevIsOrigFloat</span> <span class="pn">(</span><span data-fsdocs-tip="fs12" data-fsdocs-tip-unique="27" class="fn">xs</span><span class="pn">:</span><span data-fsdocs-tip="fs4" data-fsdocs-tip-unique="28" class="rt">list</span><span class="pn">&lt;</span><span data-fsdocs-tip="fs13" data-fsdocs-tip-unique="29" class="vt">float</span><span class="pn">&gt;</span><span class="pn">)</span> <span class="o">=</span> <span data-fsdocs-tip="fs6" data-fsdocs-tip-unique="30" class="m">List</span><span class="pn">.</span><span data-fsdocs-tip="fs7" data-fsdocs-tip-unique="31" class="id">rev</span><span class="pn">(</span><span data-fsdocs-tip="fs6" data-fsdocs-tip-unique="32" class="m">List</span><span class="pn">.</span><span data-fsdocs-tip="fs7" data-fsdocs-tip-unique="33" class="id">rev</span> <span data-fsdocs-tip="fs12" data-fsdocs-tip-unique="34" class="fn">xs</span><span class="pn">)</span> <span class="o">=</span> <span data-fsdocs-tip="fs12" data-fsdocs-tip-unique="35" class="fn">xs</span>
 <span data-fsdocs-tip="fs8" data-fsdocs-tip-unique="36" class="rt">Check</span><span class="pn">.</span><span data-fsdocs-tip="fs9" data-fsdocs-tip-unique="37" class="id">Quick</span> <span data-fsdocs-tip="fs11" data-fsdocs-tip-unique="38" class="fn">revRevIsOrigFloat</span>
 </code></pre>
-<table class="pre"><tr><td><pre><code>Falsifiable, after 8 tests (5 shrinks) (6222122093578845294,2962421644754396743). 
-Last step was invoked with size of 9 and seed of (4433841434526414628,10849647515513166335).
-Replay directly at failing step with (4433841434526414628,10849647515513166335,9).
+<table class="pre"><tr><td><pre><code>Falsifiable, after 17 tests (7 shrinks) (8970542941151887700,11900194252214776137). 
+Last step was invoked with size of 18 and seed of (608152734067346691,7793991809601726571).
+Replay directly at failing step with (608152734067346691,7793991809601726571,18).
 Original:
-[nan; nan; nan; -0.0; 0.0; -0.0876450578]
+[0.0; -0.0; -0.06302797259; -6.133549132; nan; 0.0; 0.0; -2.964563598]
 Shrunk:
 [nan]
 with exception:

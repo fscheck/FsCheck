@@ -213,9 +213,12 @@ FsCheck can even shrink <code>Function</code>s. For example:</p>
       <span class="k">lazy</span> <span class="pn">(</span><span data-fsdocs-tip="fs20" data-fsdocs-tip-unique="36" class="m">List</span><span class="pn">.</span><span data-fsdocs-tip="fs21" data-fsdocs-tip-unique="37" class="id">map</span> <span data-fsdocs-tip="fs16" data-fsdocs-tip-unique="38" class="fn">f</span> <span data-fsdocs-tip="fs17" data-fsdocs-tip-unique="39" class="fn">l</span> <span class="o">=</span> <span class="pn">(</span><span class="c">(*f &lt;|*)</span> <span data-fsdocs-tip="fs20" data-fsdocs-tip-unique="40" class="m">List</span><span class="pn">.</span><span data-fsdocs-tip="fs22" data-fsdocs-tip-unique="41" class="id">head</span> <span data-fsdocs-tip="fs17" data-fsdocs-tip-unique="42" class="fn">l</span><span class="pn">)</span> <span class="uc">::</span> <span data-fsdocs-tip="fs20" data-fsdocs-tip-unique="43" class="m">List</span><span class="pn">.</span><span data-fsdocs-tip="fs21" data-fsdocs-tip-unique="44" class="id">map</span> <span data-fsdocs-tip="fs16" data-fsdocs-tip-unique="45" class="fn">f</span> <span class="pn">(</span><span data-fsdocs-tip="fs20" data-fsdocs-tip-unique="46" class="m">List</span><span class="pn">.</span><span data-fsdocs-tip="fs23" data-fsdocs-tip-unique="47" class="id">tail</span> <span data-fsdocs-tip="fs17" data-fsdocs-tip-unique="48" class="fn">l</span><span class="pn">)</span><span class="pn">)</span>
 <span data-fsdocs-tip="fs12" data-fsdocs-tip-unique="49" class="rt">Check</span><span class="pn">.</span><span data-fsdocs-tip="fs13" data-fsdocs-tip-unique="50" class="id">Quick</span> <span data-fsdocs-tip="fs14" data-fsdocs-tip-unique="51" class="fn">mapRec</span>
 </code></pre>
-<table class="pre"><tr><td><pre><code>Falsifiable, after 1 test (0 shrinks) (16407225596337142791,9980540622768011905). 
-Last step was invoked with size of 3 and seed of (15023365278686181315,17003805875138270743):
+<table class="pre"><tr><td><pre><code>Falsifiable, after 1 test (1 shrink) (14743604162515718455,7829083590777168863). 
+Last step was invoked with size of 2 and seed of (18388120313709374653,8928089096665063243):
 Original:
+{ 0-&gt;-1 }
+[0]
+Shrunk:
 { 0-&gt;1 }
 [0]
 with exception:
@@ -265,13 +268,12 @@ define your own labelling equality combinator:</p>
 <span class="k">let</span> <span data-fsdocs-tip="fs44" data-fsdocs-tip-unique="90" class="fn">testCompare</span> <span class="pn">(</span><span data-fsdocs-tip="fs26" data-fsdocs-tip-unique="91" class="fn">i</span><span class="pn">:</span><span data-fsdocs-tip="fs6" data-fsdocs-tip-unique="92" class="vt">int</span><span class="pn">)</span> <span class="pn">(</span><span data-fsdocs-tip="fs45" data-fsdocs-tip-unique="93" class="fn">j</span><span class="pn">:</span><span data-fsdocs-tip="fs6" data-fsdocs-tip-unique="94" class="vt">int</span><span class="pn">)</span> <span class="o">=</span> <span class="n">2</span><span class="o">*</span><span data-fsdocs-tip="fs26" data-fsdocs-tip-unique="95" class="fn">i</span><span class="o">+</span><span class="n">1</span>  <span class="o">.</span><span class="o">=.</span> <span class="n">2</span><span class="o">*</span><span data-fsdocs-tip="fs45" data-fsdocs-tip-unique="96" class="fn">j</span><span class="o">-</span><span class="n">1</span>
 <span data-fsdocs-tip="fs12" data-fsdocs-tip-unique="97" class="rt">Check</span><span class="pn">.</span><span data-fsdocs-tip="fs13" data-fsdocs-tip-unique="98" class="id">Quick</span> <span data-fsdocs-tip="fs44" data-fsdocs-tip-unique="99" class="fn">testCompare</span>
 </code></pre>
-<table class="pre"><tr><td><pre><code>Falsifiable, after 3 tests (3 shrinks) (5402073103309519350,8193260362427823847). 
-Last step was invoked with size of 4 and seed of (276631440142415175,6520545709505150863).
-Replay directly at failing step with (276631440142415175,6520545709505150863,4).
+<table class="pre"><tr><td><pre><code>Falsifiable, after 1 test (3 shrinks) (956372129842102141,7086194551652772329). 
+Last step was invoked with size of 2 and seed of (10887653400701139940,10631654413437559329):
 Label of failing property: 1 = -1
 Original:
--3
--1
+1
+-2
 Shrunk:
 0
 0

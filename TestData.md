@@ -245,7 +245,7 @@ While `Gen.choose (0, 9)` generates a single integer value, `Gen.sample 0 10`
 generates 10 sample values:
 
 ```
-[|4; 1; 8; 9; 5; 1; 7; 6; 0; 7|]
+[|5; 6; 4; 3; 5; 6; 9; 2; 7; 0|]
 ```
 
 If you supply values in the 'wrong order', `Gen.choose` will follow
@@ -261,7 +261,7 @@ In this example, the first value is greater than the second value, but
 42 and 99, both included:
 
 ```
-[|96; 69; 75; 74; 98; 81; 97; 97; 68; 99|]
+[|75; 79; 49; 97; 92; 99; 58; 76; 70; 74|]
 ```
 
 Since both values are included, if you set both to the same value, you'll
@@ -289,7 +289,7 @@ The result of this expression is a list of ten sample values. Each value is
 a single integer drawn from the collection of numbers:
 
 ```
-[|1337; 1337; -100; 42; 1453; -100; 1453; 42; -273; 7|]
+[|7; -273; 7; -100; 1453; 1453; 42; 7; 42; 1337|]
 ```
 
 All elements are equally likely to be drawn from the collection; we say that
@@ -304,7 +304,7 @@ In the above example, the value `"foo"` appears twice, so is twice as likely
 to be drawn from the collection:
 
 ```
-[|"foo"; "foo"; "foo"; "foo"; "foo"; "foo"; "foo"; "bar"; "foo"; "foo"|]
+[|"bar"; "bar"; "foo"; "foo"; "foo"; "foo"; "foo"; "foo"; "foo"; "foo"|]
 ```
 
 The above examples all use `list` values as input, but you can use any `seq`
@@ -333,7 +333,7 @@ The result of this expression is a list of ten sample values. Each value is
 a single character drawn from the segment `['a'; 'b'; 'c']`:
 
 ```
-[|'a'; 'c'; 'a'; 'a'; 'c'; 'b'; 'b'; 'c'; 'a'; 'b'|]
+[|'b'; 'b'; 'b'; 'b'; 'c'; 'a'; 'c'; 'b'; 'b'; 'b'|]
 ```
 
 Let's run `Gen.growingElements` again, with the same input but with size `7`:
@@ -346,7 +346,7 @@ The result of this expression is a list of ten sample values. Each value is
 now a single character drawn from the segment `['a'; 'b'; 'c'; 'd'; 'e'; 'f'; 'g']`:
 
 ```
-[|'b'; 'f'; 'a'; 'd'; 'c'; 'a'; 'a'; 'g'; 'g'; 'e'|]
+[|'g'; 'a'; 'f'; 'e'; 'e'; 'a'; 'a'; 'c'; 'e'; 'e'|]
 ```
 
 The above examples all use `list` values as input, but you can use any `seq`
@@ -369,7 +369,7 @@ This example uses the `byte` *function* to cast any `int` created by
 `Gen.choose (0, 127)` to a `byte` value:
 
 ```
-[|100uy; 7uy; 124uy; 91uy; 104uy; 16uy; 106uy; 108uy; 61uy; 76uy|]
+[|75uy; 107uy; 53uy; 121uy; 125uy; 45uy; 92uy; 52uy; 47uy; 12uy|]
 ```
 
 This is only a basic example of the concept of `Gen.map`. In this particular
@@ -391,10 +391,10 @@ In this example, the generated `DateTime` value is immediately formatted as
 a `string`, so that the output is more readable:
 
 ```
-[|"2019-11-26 00:00:00Z"; "2019-11-04 00:00:00Z"; "2019-11-20 00:00:00Z";
-  "2019-11-11 00:00:00Z"; "2019-11-26 00:00:00Z"; "2019-11-06 00:00:00Z";
-  "2019-11-28 00:00:00Z"; "2019-11-19 00:00:00Z"; "2019-11-20 00:00:00Z";
-  "2019-11-10 00:00:00Z"|]
+[|"2019-11-04 00:00:00Z"; "2019-11-28 00:00:00Z"; "2019-11-18 00:00:00Z";
+  "2019-11-12 00:00:00Z"; "2019-11-13 00:00:00Z"; "2019-11-30 00:00:00Z";
+  "2019-11-27 00:00:00Z"; "2019-11-26 00:00:00Z"; "2019-11-02 00:00:00Z";
+  "2019-11-14 00:00:00Z"|]
 ```
 
 This causes the resulting generator to have the type `Gen<string>`, but if
@@ -417,7 +417,7 @@ generates lists containing the number 42. While the value(s) in the list is
 always 42, the length of the generated lists varies.
 
 ```
-[|[42]; []; [42]; []; [42]; []; [42]; [42]; [42]; []|]
+[|[42]; [42]; []; [42]; [42]; []; [42]; [42]; [42]; []|]
 ```
 
 The length of the generated list is determined by the `size` argument. In
@@ -435,10 +435,10 @@ integer values between 24 and 42. It then pipes this generator into
 `Gen.listOfLength 5` in order to generate lists with exactly five elements:
 
 ```
-[|[33; 34; 38; 29; 32]; [28; 37; 26; 37; 36]; [36; 32; 38; 28; 34];
-  [29; 34; 27; 24; 27]; [34; 28; 26; 25; 36]; [34; 35; 42; 27; 31];
-  [40; 37; 39; 26; 34]; [30; 40; 26; 28; 32]; [33; 35; 37; 29; 25];
-  [40; 32; 24; 27; 42]|]
+[|[25; 38; 42; 34; 24]; [31; 42; 27; 31; 36]; [37; 36; 39; 35; 28];
+  [41; 38; 41; 26; 38]; [31; 30; 42; 40; 31]; [31; 28; 28; 38; 27];
+  [41; 24; 24; 38; 33]; [26; 26; 34; 34; 37]; [25; 40; 41; 34; 31];
+  [42; 27; 32; 26; 28]|]
 ```
 
 Notice that all sample lists have exactly five elements.
@@ -456,10 +456,13 @@ of the generated lists. They may still be small, but the larger the `size`
 argument, the larger the lists may become.
 
 ```
-[|["baz"; "bar"];
-  ["baz"; "bar"; "baz"; "foo"; "bar"; "baz"; "bar"; "foo"; "baz"; "bar"; "baz";
-   "baz"; "foo"; "baz"; "foo"; "baz"; "foo"]; ["bar"; "foo"; "baz"; "foo"];
-  ["baz"; "bar"; "foo"; "bar"; "baz"; "bar"]|]
+[|["baz"; "bar"; "foo"; "baz"; "baz"; "baz"; "foo"; "foo"; "baz"; "foo"; "baz";
+   "baz"];
+  ["baz"; "bar"; "foo"; "baz"; "foo"; "baz"; "foo"; "foo"; "baz"; "bar"; "bar";
+   "foo"; "baz"; "foo"; "baz"; "bar"; "bar"];
+  ["bar"; "baz"; "bar"; "baz"; "foo"; "foo"; "bar"; "bar"; "baz"; "baz"; "foo";
+   "bar"; "baz"; "bar"; "foo"; "baz"; "bar"];
+  ["baz"; "bar"; "bar"; "baz"; "baz"; "bar"; "foo"; "bar"; "foo"; "foo"; "foo"]|]
 ```
 
 In this example, each element is drawn from the small set "foo", "bar", and
@@ -486,9 +489,9 @@ The result of this expression is a list of lists, where each list contains
 the original input list, but shuffled:
 
 ```
-[|[|"baz"; "foo"; "bar"; "qux"|]; [|"bar"; "qux"; "baz"; "foo"|];
-  [|"bar"; "foo"; "qux"; "baz"|]; [|"foo"; "qux"; "baz"; "bar"|];
-  [|"foo"; "qux"; "bar"; "baz"|]; [|"bar"; "baz"; "qux"; "foo"|]|]
+[|[|"baz"; "foo"; "bar"; "qux"|]; [|"qux"; "baz"; "foo"; "bar"|];
+  [|"bar"; "qux"; "baz"; "foo"|]; [|"foo"; "baz"; "qux"; "bar"|];
+  [|"foo"; "bar"; "baz"; "qux"|]; [|"foo"; "baz"; "qux"; "bar"|]|]
 ```
 
 The above example uses a `list` value as input, but you can use any `seq`
@@ -520,8 +523,8 @@ tuples. This example generates 10 sample points, where each coordinate is
 between -100 and 100:
 
 ```
-[|(-87, 6); (80, 61); (-30, -62); (21, 81); (-15, 12); (100, -13); (-42, 5);
-  (-2, 54); (85, -23); (-47, -78)|]
+[|(76, 67); (-76, -21); (-48, -64); (-68, 48); (-31, 94); (93, 5); (46, 55);
+  (3, -22); (86, -14); (34, -12)|]
 ```
 
 If you want to model a coordinate system in three-dimensional space, you may
@@ -537,10 +540,10 @@ Second, `Gen.three` takes that `Gen<float>` and turns it into a
 `Gen<float * float * float>`:
 
 ```
-[|(-1.73, -3.21, -1.21); (3.68, 5.02, 5.99); (5.71, 0.17, 5.94);
-  (-4.63, -7.54, -9.61); (8.26, -1.31, -7.52); (-4.24, -1.25, -6.46);
-  (1.98, 0.47, -1.2); (-0.19, -3.34, -9.22); (-6.48, 5.4, 5.36);
-  (-5.46, 6.56, 8.89)|]
+[|(5.01, 2.96, -0.17); (9.17, -9.68, -9.17); (5.85, -6.47, 7.86);
+  (3.82, 8.46, -6.73); (4.69, -7.94, -1.52); (-8.67, -3.72, -9.06);
+  (-8.4, 7.61, 6.98); (-2.4, -4.55, -0.56); (-8.85, 5.7, -2.42);
+  (-7.0, -0.53, -1.16)|]
 ```
 
 Finally, `Gen.four` transforms a single-value generator into a generator of
@@ -569,8 +572,8 @@ treated as functions, and a constructor with four arguments can be treated as a
 function that takes a four-element tuple.
 
 ```
-[|"4.2.5.3"; "3.2.6.7"; "9.9.6.0"; "6.8.7.0"; "2.9.0.2"; "2.2.0.9"; "2.5.0.6";
-  "0.0.8.4"; "9.4.1.9"; "6.2.6.3"|]
+[|"9.8.7.6"; "9.2.0.5"; "8.1.2.3"; "9.0.9.2"; "3.7.4.6"; "1.0.0.4"; "3.6.6.7";
+  "4.6.1.7"; "5.5.3.9"; "4.5.7.5"|]
 ```
 
 This example composes the `Version` constructor with the `string` function,
@@ -603,8 +606,8 @@ This expression generates 10 sample lists, each containing two different
 numbers:
 
 ```
-[|[4; 68]; [59; 66]; [8; 87]; [24; 27]; [79; 72]; [87; 30]; [46; 62]; [51; 29];
-  [4; 99]; [63; 83]|]
+[|[87; 22]; [32; 54]; [57; 46]; [56; 33]; [16; 3]; [72; 23]; [16; 41]; [80; 33];
+  [92; 1]; [70; 22]|]
 ```
 
 When using `Gen.filter`, be sure to provide a predicate with a high chance

@@ -30,14 +30,14 @@ Check.Quick mapRec
 ```
 
 ```
-Falsifiable, after 1 test (2 shrinks) (9153567876349199207,11029784290928133179). 
-Last step was invoked with size of 2 and seed of (14659219973208599652,2088004580851529495):
+Falsifiable, after 1 test (3 shrinks) (13775648060199488008,10017700046108786783). 
+Last step was invoked with size of 3 and seed of (10263383702915984412,14508282883313393195):
 Original:
-{ -2->0; 0->1; 2->-1 }
-[-2]
+{ -1->0; 0->0; 1->0 }
+[1; -1; -1]
 Shrunk:
-{ -2->0; 0->1; 2->-1 }
-[0]
+{ -1->0; 0->0; 1->0 }
+[1]
 with exception:
 System.Exception: Expected true, got false.
 ```
@@ -104,12 +104,12 @@ Check.Quick testCompare
 ```
 
 ```
-Falsifiable, after 1 test (3 shrinks) (14845777628753007082,16774031503345286101). 
-Last step was invoked with size of 2 and seed of (16792218136203653390,7864040996855175681):
+Falsifiable, after 1 test (1 shrink) (5301434665401854297,8786177927654742761). 
+Last step was invoked with size of 2 and seed of (65270486595723178,13571909473761758347):
 Label of failing property: 1 = -1
 Original:
+0
 2
--2
 Shrunk:
 0
 0
