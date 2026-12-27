@@ -27,6 +27,7 @@ type Arb private() =
         Arb.fromGen generator
 
     /// Construct an Arbitrary instance from a generator and shrinker.
+    [<Extension>]
     static member ToArbitrary(gen: Gen<'Value>, shrinker: Func<'Value, seq<'Value>>): Arbitrary<'Value> =
         Arb.fromGenShrink(gen, shrinker.Invoke)
 
